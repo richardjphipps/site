@@ -1,3 +1,3 @@
 ## Personal site
 
-Nuxt SSG rendered via Github actions.
+SSG rendered via Github actions.

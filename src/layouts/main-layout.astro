@@ -1,0 +1,33 @@
+---
+// Learn about using Astro layouts:
+// https://docs.astro.build/en/basics/layouts/
+
+import SiteHead from '../components/SiteHead.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+
+type Props = {
+  title?: string | undefined;
+  description?: string | undefined;
+};
+
+const { title, description } = Astro.props;
+---
+
+<html lang="en">
+  <head class="scroll-smooth">
+    <SiteHead title={title} description={description} />
+  </head>
+  <body class="bg-white text-black bg-radial dark:bg-blue-950 dark:text-amber-100">
+    <div>
+      <SiteHeader />
+      <SiteNav />
+      <main>
+        <slot />
+      </main>
+      <SiteFooter />
+    </div>
+  </body>
+</html>

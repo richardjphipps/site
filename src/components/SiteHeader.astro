@@ -1,0 +1,16 @@
+---
+import { getImage } from 'astro:assets';
+import { ButtonToggleColorScheme } from './ButtonToggleColorScheme.tsx';
+import IconMoon from '../assets/icons/mdi--moon-waxing-crescent.svg';
+import IconSun from '../assets/icons/mdi--white-balance-sunny.svg';
+---
+
+<header class="flex justify-between items-start p-4 mb-4 border-b border-b-teal-950">
+  <a class="text-xl" href="/" aria-label="Richard Phipps - link to homepage">
+    Richard Phipps
+  </a>
+  <ButtonToggleColorScheme client:only>
+    <IconMoon class="w-6 h-6" slot="iconMoon" />
+    <IconSun class="w-6 h-6" slot="iconSun" />
+  </ButtonToggleColorScheme>
+</header>

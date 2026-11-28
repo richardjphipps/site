@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+
+type Props = {
+  title?: string | undefined;
+  description?: string | undefined;
+};
+
+const {
+  title = 'Richard Phipps - Senior Fullstack Engineer',
+  description = 'The personal site of Richard Phipps',
+} = Astro.props;
+---
+
+<meta charset="utf-8" />
+<meta name="description" property="og:description" content={description} />
+<meta name="viewport" content="width=device-width" />
+<title>{title}</title>
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" href="/favicon.ico" />
+<script is:inline>
+  // gross script, but we must read the color-scheme before anything else, to prevent FOUC
+  let localStorageValue;
+  try {
+    localStorageValue = JSON.parse(localStorage?.['color-scheme']);
+  } catch {}
+  // theme was manually set, lets use that
+  if (['dark', 'light'].includes(localStorageValue)) {
+    const shouldApplyDark = localStorageValue === 'dark';
+    document.documentElement.classList.toggle('dark', shouldApplyDark);
+  } else {
+    // apply class based on prefers-color-scheme
+    document.documentElement.classList.toggle(
+      'dark',
+      window.matchMedia('(prefers-color-scheme: dark)').matches,
+    );
+  }
+</script>

@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+  --default-font-family: var(--font-inter);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));

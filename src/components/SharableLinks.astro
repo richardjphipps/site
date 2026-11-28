@@ -1,0 +1,41 @@
+---
+const links: {
+  href: string;
+  ariaLabel: string;
+  label: string;
+  iconName: string;
+}[] = [
+  {
+    href: 'https://www.linkedin.com/in/richard-phipps-b519993a/',
+    ariaLabel: 'Link to my Linkedin profile',
+    label: 'Linkedin',
+    iconName: 'grommet-icons:linkedin',
+  },
+  {
+    href: 'mailto:me@richardjphipps.co.uk',
+    ariaLabel: 'Contact me',
+    label: 'Contact me',
+    iconName: 'grommet-icons:mail',
+  },
+  {
+    href: 'https://github.com/richardjphipps',
+    ariaLabel: 'Link to my GitHub profile',
+    label: 'GitHub',
+    iconName: 'grommet-icons:github',
+  },
+];
+---
+
+<ul class="flex justify-center flex-wrap gap-3 text-lg">
+  {links.map((link) => (
+    <li>
+      <a
+        href={link.href}
+        aria-label={link.ariaLabel}
+        class="px-3 py-1 flex items-center gap-2 dark:hover:text-teal-500 dark:bg-site-blue border border-current/50"
+      >
+        {/* <Icon :name="link.iconName" mode="svg" /> */} {link.label}
+      </a>
+    </li>
+  ))}
+</ul>

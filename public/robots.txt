@@ -212,3 +212,5 @@ User-agent: YiyanBot
 User-agent: YouBot
 User-agent: ZanistaBot
 Disallow: /
+
+Sitemap: https://richardjphipps.co.uk/sitemap-index.xml

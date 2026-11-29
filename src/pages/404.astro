@@ -1,7 +1,13 @@
 ---
+import SiteHead from '../components/SiteHead.astro';
 import MainLayout from '../layouts/main-layout.astro';
 ---
 
-<MainLayout title="Not Found" description="404 Error — this page was not found">
+<MainLayout>
+  <SiteHead
+    slot="head"
+    title="Not Found"
+    description="404 Error — this page was not found"
+  />
   <!--  -->
 </MainLayout>

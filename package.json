@@ -21,6 +21,7 @@
   },
   "devDependencies": {
     "@astrojs/preact": "^6.1.6",
+    "@astrojs/sitemap": "^3.7.6",
     "@tailwindcss/vite": "^4.3.5",
     "eslint": "^10.15.0",
     "prettier": "^3.10.1",

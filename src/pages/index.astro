@@ -1,12 +1,27 @@
 ---
 import SharableLinks from '../components/SharableLinks.astro';
+import SiteHead from '../components/SiteHead.astro';
 import MainLayout from '../layouts/main-layout.astro';
+
 ---
 
 <MainLayout>
+  <SiteHead slot="head">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Richard Phipps",
+        "jobTitle": "Senior Fullstack Engineer",
+        "url": {Astro.site},
+        "image": "",
+        "description": "",
+        "sameAs": ["https://www.linkedin.com/in/richard-j-phipps"]
+      }
+    </script>
+  </SiteHead>
   <section class="flex flex-col justify-center text-center">
-    <h1 class="my-12">
-      <span class="text-md">Senior Fullstack Engineer</span>
+    <h1 class="text-3xl my-12">Senior Fullstack Engineer
     </h1>
     <SharableLinks />
   </section>

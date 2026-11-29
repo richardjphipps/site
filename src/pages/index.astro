@@ -3,30 +3,31 @@ import SharableLinks from '../components/SharableLinks.astro';
 import SiteHead from '../components/SiteHead.astro';
 import MainLayout from '../layouts/main-layout.astro';
 
+const { site } = Astro;
 ---
 
 <MainLayout>
   <SiteHead slot="head">
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Richard Phipps",
-        "jobTitle": "Senior Fullstack Engineer",
-        "url": {Astro.site},
-        "image": "",
-        "description": "",
-        "sameAs": ["https://www.linkedin.com/in/richard-j-phipps"]
-      }
-    </script>
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: 'Richard Phipps',
+        jobTitle: 'Senior Fullstack Engineer',
+        url: site,
+        image: '',
+        description: '',
+        sameAs: ['https://www.linkedin.com/in/richard-j-phipps'],
+      })}
+    />
   </SiteHead>
-  <section class="flex flex-col justify-center text-center">
-    <h1 class="text-3xl my-12">Senior Fullstack Engineer
-    </h1>
+  <section class="text-center mb-5">
+    <h1 class="text-3xl my-12">Senior Fullstack Engineer</h1>
     <SharableLinks />
   </section>
 
-  <section class="flex flex-col justify-center">
+  <section class="mb-5">
     <h2 class="my-12" id="case-studies">
       Case Studies
     </h2>

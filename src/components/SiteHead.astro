@@ -4,12 +4,14 @@ import '../styles/global.css';
 type Props = {
   title?: string;
   description?: string;
+  keywords?: string;
   canonicalURL?: string;
 };
 
 const {
   title = 'Richard Phipps - Senior Fullstack Engineer',
   description = 'The personal site of Richard Phipps',
+  keywords,
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
 } = Astro.props;
 ---
@@ -20,6 +22,7 @@ const {
 <title>{title}</title>
 <meta property="og:title" content={title} />
 <meta name="description" property="og:description" content={description} />
+{keywords && <meta name="keywords" content={keywords} />}
 <meta name="author" property="og:site_name" content="Richard Phipps" />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#e8e6df" />

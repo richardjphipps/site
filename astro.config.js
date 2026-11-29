@@ -1,12 +1,13 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import preact from '@astrojs/preact';
+import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   devToolbar: { enabled: false },
   site: 'https://richardjphipps.co.uk',
-  integrations: [preact(), sitemap()],
+  integrations: [preact(), mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },

@@ -5,10 +5,14 @@ import { z } from 'astro/zod';
 export const collections = {
   caseStudies: defineCollection({
     // Load Markdown files in the src/content/case-studies directory.
-    loader: glob({ base: './src/content/case-studies', pattern: '**/*.md' }),
+    loader: glob({
+      base: './src/content/case-studies',
+      pattern: '**/*.{md,mdx}',
+    }),
     schema: z.object({
       title: z.string(),
       description: z.string(),
+      keywords: z.array(z.string()),
     }),
   }),
 };

@@ -5,6 +5,13 @@ keywords: ['nthuse', 'employer branding', 'job adverts', 'madgex', 'SaaS', 'vue'
 skills: ['TypeScript', 'vue.js', 'Nuxt', 'Node.js', 'jest', 'hapi.js', 'sass', 'tiptap', 'npm package publishing', 'Docker', 'AWS', 'CI/CD']
 ---
 
+import { Image } from 'astro:assets';
+import nthuseAppMermaid from '../../assets/images/nthuse/nthuse-app-mermaid.png';
+import nthuseArchitecture from '../../assets/images/nthuse/nthuse-architecture-simplified.png';
+import brandWizard from '../../assets/images/nthuse/brand-wizard.png';
+import madgexLogo from '../../assets/images/nthuse/madgex-logo.png';
+
+
 {/* nthuseColors: {
 purple:#8b3fe0,
 green: #04e2ba,
@@ -14,57 +21,260 @@ writingCoachBlue: #0095ff
 } */}
 
 # nthuse 
-## modern complex TypeScript vue.js & nuxt SaaS products
+<div class="strapline">Building modern complex vue.js & nuxt SaaS apps and TypeScript microservices under the "nthuse" project, for a 20 year Job Board industry veteran Madgex.</div>
 
-<video className="max-w-2xl" controls muted autoplay loop width="1920" height="1080" loading="lazy" >
-  <source src="/assets/videos/nthuse-intro.mp4" type="video/mp4" />
+<video className="max-w-2xl mx-auto" controls muted autoplay loop width="1920" height="1080" loading="lazy" >
+  <source src="/assets/nthuse/nthuse-intro.mp4" type="video/mp4" />
 </video>
 
-### Highlights
-I was involved from ideation to production developing `TypeScript` `vue.js` and `nuxt` apps and microservices that powered nthuse, and are still in use at Madgex today.
-- complex SPA apps with gated content & access based around user roles and pricing levels. Multi-tenanted administration, deployment and integration.
+## Summary
+- I helped develop `vue.js` and `nuxt` apps and `TypeScript` microservices from ideation to production that powered the nthuse project, and are still in use at Madgex today.
+- complex SPA apps with gated content & access/authorisation via user roles and pricing tiers. Multi-tenanted administration, deployment and integration.
 - API microservices built with `TypeScript` `Node.js` & `hapi.js`
-- nthuse components `Design System` - consistent CMS UI across nthuse markting, partners and admin apps.
-- `jest` unit tests, `cypress` end-2-end testing
-- hotjar A/B testing and live user testing feedback for product improvement cycle 
-- schema-driven Site Builder and nuxt SSR rendered output
-- branding content library - parsing branding content from user's websites
+- nthuse components `Design System` - a consistent CMS UI across nthuse branding, partners and admin apps.
+- schema-driven Shopify/Squarespace-like editor
+- hotjar `A/B testing` and live user testing feedback for product improvement cycle 
+- nuxt SSR/SSG rendered output for fast `less than 150ms render times`
+- `jest` unit tests throughout, `cypress` end-2-end testing
+- codebase `documentation` generated via jsdoc-style code comments, planning and architectural documentation in Atlassian Confluence, and support scenario documentation for support staff
+- branding content library - parsing branding content from user's websites using Browserless & `Node.js` microservices
 - CI/CD with `Docker`/`AWS`/`Octopus`/`Jenkins`
 
 
-### My role
-At Madgex I developed new products and services. For this project I was one of 2 frontend developers in a multi-dicipline team with UX/Design and backend developers, headed by Madgex & nthuse company owners Glenn Jones and Dan Meadows.
-I joined the team where only initial concepts were drawn up, and was involved from the beginging, from ideation, cyclical agile development responding to real user testing, and integration with the core Madgex platform.
+## My role
+I had just joined Madgex as a frontend developer for new products and services. 
 
-## what is nthuse, and who are Madgex?
+For this project I worked with Madgex's lead frontend developer in a highly collaborative cross-functional team with 2 UX/Design, 2 Backend developers and Marketing, headed by Madgex company owners Glenn Jones and Dan Meadows.
 
-The nthuse product was a way for employers to improve their job board advertising performance.
-It was both Madgex's diversification from the core Job Board products, and the new technologies and development laboratory that would go on to enhance the whole companies capabilities and offerings.
+I was fortunate enough to be involved from the beginning, from ideation, cyclical agile development responding to real user testing, and integration with the core Madgex platform.
 
-> Madgex is a white-label platform that helps 6.2m registered jobseekers looking for the next step in their career.
-> Madgex has been an expert in traditional Job Board platforms for 20 years and wanted to create additional complementary synergistic products
 
-> The nthuse ad has generated over ten times as many applications as a standard job ad
-> Karen Austen - mumsnet
 
-> we recorded 50% higher conversion (application vs views) for nthuse branded job adverse versus a standard job advert
+## Background context & the requirements
+
+<div className="flex gap-2 md:gap-4 items-center">
+  <div className="p-2 bg-gray-900 flex-1">
+    <Image className="w-full" src={madgexLogo} alt="madgex logo" />
+  </div>
+  <span className="text-4xl md:text-7xl">&</span>
+  <div className="p-2 bg-white flex-1">
+    <img width="1158" height="323" className="w-full" src="/assets/nthuse/logo.svg" alt="diagram - Page Builder theme is a package, consumed by both Page Builder API nuxt SSR service and nthuse app" />
+  </div>
+</div>
+
+Madgex had built a successful white-label Job Board SaaS platform and serves roughly 6.2m users across 200 clients.
+They had been an expert in traditional Job Board platforms for 20 years and wanted to create additional complementary products where they saw gaps in the market.
+
+The nthuse product was a way for employers to improve their job board advertising performance by adding their branding to job postings, it needed to offer:
+- easy branding of job posting in the employer's specific brand - no design skills required
+- job posting that was a writing component, and visual design & structure Page Builder
+- metrics & analytics to measure job performance
+- job posting management - handshake between distribution target
+- deploy and distribute job postings as standalone pages, to Madgex Job Boards, and to third-party integrations
+- pricing tiers & user roles authorisation
+- billing and PCI compliant payment
+- multi-tenant employer company context switching for the same user
+- sharing on social platforms
+
+
+
+## Frontend architectural overview
+
+This image shows a snapshot of the frontend microservices of nthuse.
+<a href={nthuseArchitecture.src} target="_blank">
+  <Image src={nthuseArchitecture} alt="simplified nthuse frontend microservices" />
+  <span class="sr-only">Click here to open diagram in a new window</span>
+</a>
+
+I will mainly focus on the "main app", the nthuse SPA.
+
+### nthuse main app
+
+This image shows a general overview of the routes and feature modules of the main nthuse SPA: 
+<a href={nthuseAppMermaid.src} target="_blank">
+  <Image src={nthuseAppMermaid} alt="nthuse app architecture" />
+  <span class="sr-only">Click here to open diagram in a new window</span>
+</a>
+
+- **Workspace and account:** dashboard, first-run brand wizard, company
+  selection, company profile and team management, user profile, and partner
+  channel connection.
+- **Jobs and reporting:** job list, standalone create/edit job pages,
+  cross-job analytics, and per-job analytics.
+- **Themes and publishing:** theme library and template preview; candidate lead
+  page and job-board post flows, each with theme selection, theme editing, job
+  editing, and preview. Candidate pages continue into promotion, social-post
+  assets, campaign tracking, and analytics; job-board posts continue into
+  channel selection, account connection, required questions, posting status,
+  and analytics.
+- **Brand and content library:** logos, colors, fonts (including font upload),
+  images, videos, social content, awards, locations, and testimonials/quotes.
+- **Commercial features:** subscription plan comparison, payment history,
+  credit-usage history, and company billing settings.
+- **social-post editor:** available behind a beta feature flag.
+
+
+### Main app user flow
+The job and theme workflow gives employers a guided path through **choose
+theme → edit theme → edit job → preview**. The same flow supports two output
+types: a candidate lead page and a job-board post. Employers can switch between
+the job and theme editors, preview the combined result, and share a preview
+link with a passcode.
+
+After preview, the path branches according to the publishing target:
+
+- **Candidate lead page:** publish the page, then manage promotion, social
+  assets, campaign tracking, and page-specific analytics.
+- **Job-board post:** browse available boards, connect an account where needed,
+  complete board-specific questions, and monitor posting status.
+
+Analytics then brings reporting back into the product. Employers can review
+summary metrics such as views, applications, and conversion rate, filter
+results by time period and job status, and inspect results for a particular job
+or publishing channel.
+
+
+## Authorisation
+
+### User roles and pricing plans
+The user's session was tracked with a JWT, and inside the vue app we used the router's lifecycle guards to protect pages/routes based on the user role level, their pricing plan tier and beta feature flags (unleash). Certain UI components were also hidden or modified based on the user's access levels.
+
+As a user can be a part of multiple companies and switch between them, the authorisation was also multi-tenanted.
+
+nthuse has three user roles: **Admin**, **Designer**, and **Standard user**. 
+
+Admins can invite teammates, change another user's role, and remove users. Route-level access rules then tailor the workspace: 
+- designers are restricted from the jobs list, standalone job-editor routes, and distribution screens
+- both designers and standard users are restricted from billing and company-profile routes. 
+
+### Billing
+Billing is a product workflow and not just a pricing page. It covers subscription plans and upgrades, card-payment history credit usage and downgrade actions. 
+Checkout summaries distinguish the first payment from the recurring monthly amount, show VAT and totals, and provide the
+next-payment date. 
+
+Employers can review payment records and download PDF invoices, update their VAT invoice address, and inspect credit-usage entries by
+job and job board. The interface also surfaces subscription-payment failure and expiring-card warnings.
+
+## Frictionless brand importing - parsing branding from employer's websites
+For an employer it could be quite laborious to build up a brand library, even before getting to create job adverts.
+This is both time consuming and employers often have a lack of access to brand assets to hand.
+
+<Image className="mx-auto" src={brandWizard} alt="nthuse brand wizard importing employers brand assets" />
+
+To automated this process we asked the user for a URL of a web page (such as their companies homepage) to obtain their branding from, and scraped this page using `Browserless` (node + headless Chrome) as a browser is of course ideally suited to reading a website's content and media.
+The content was cached as running a whole browser and fetching content can take some time, rather than Redis, the content was stored in AWS S3 as it contained media data.
+This was only the first stage, next came parsing and understanding using parser APIs.
+
+> Initially each parser was a separate microservice, but this was costly as the service is idle most of the time, and the parsers needed to interact with each other which added complexity.
+> The parser code was converted into mono-repo containing packages (for reuse elsewhere), and a single API service was created as a single point of access, less horizontal scaling and more vertical via AWS autoscaling.
+
+
+### Colours
+To accurately obtain useful colours from the user's website, a `postCSS` AST was walked to collect colours. 
+Pixels of a screenshot of the user's website were also analysed to collect unique genuinely visible colours.
+Using colours from the CSS, the real useful visible colours can be filtered to create a subset of colours that should describe an employers brand.
+
+### Fonts
+Unfortunately You cant rely on CSS declarations for fonts, as it is surprisingly common for developers to not register fonts correctly. 
+Instead, font file-types are detected with [magic bytes](https://en.wikipedia.org/wiki/List_of_file_signatures), and then it's metadata is read, then grouped into font families, attribute, weights and styles. Adobe and Google fonts can simply be parse via their URLs.
+
+### Other assets
+Logos and social images/data can be determined by their link `href`, and if an images dimensions are large enough it is worthwhile adding to the brand library.
+
+
+## Designing your job posting with the Page Builder
+
+- **Guide a multi-part task instead of presenting unrelated tools.** Theme
+  selection, page customization, job editing, and preview are coordinated in a
+  single flow, while the URL tracks the current step.
+- **Protect work at high-risk transitions.** Navigation is intercepted when
+  job or theme edits are dirty. Before preview, the job is fully validated;
+  validation errors can take the employer back to the relevant editor.
+- **Reduce the risk of changing live content.** The theme editor checks whether
+  a template is used by live postings and offers save, duplicate, or discard
+  paths. Job-save dialogs also account for live postings.
+- **Make complex tools discoverable.** Onboarding tooltips explain theme
+  editing, section reordering, preview, publication, and distribution in
+  context.
+- **Keep publishing-specific concerns distinct.** Candidate pages and job
+  boards share the editing flow, but use separate distribution screens and
+  reporting filters for their different channel requirements.
+
+
+The job posting Page Builder was inspired by Shopify and Squarespace - you can choose your "theme" which has a collection of "sections" with different pre-built designs and a prescribed settings.
+
+From both a UX and code perspective the tricky part was balancing complexity of a a "section", too many settings means its difficult to maintain and have coexisting features overlapping - we learned that once we reach a threshold of complexity it's time to create a new "section".
+Less settings also means the user can't create an in-accessible ugly design.
+
+### What is a theme?
+<figure>
+  <a href="/assets/nthuse/nthuse-theme-package.svg" target="_blank"  className="block p-3 bg-white">
+    <img width="772px" height="472px" className="max-w-full" src="/assets/nthuse/nthuse-theme-package.svg" alt="diagram - Page Builder theme is a package, consumed by both Page Builder API nuxt SSR service and nthuse app" />
+    <span class="sr-only">Open in a new window</span>
+  </a>
+  <figcaption>Page Builder theme is a package, consumed by both Page Builder API nuxt SSR service and nthuse app</figcaption>
+</figure>
+
+A Theme contains a schema (data model, version number, "sections", form field types & validation, viewModel), data migrations, views and assets. 
+
+This is read on both the server and the client to ensure solid validation, sanitisation and correct data model version running migrations if needed.
+
+The form fields can have children which can be an array of more fields. The Page Builder and Schema support infinite recursive structure but of course we kept the depth shallow for the user experience.
+
+### Deployment difficulties
+The theme was a package and installed on 2 services, nthuse app and Page Builder API nuxt renderer. These should be in sync on the same version, but issues can arise when creating a new theme version:
+- updated theme installed on Page Builder API first, user data is migrated on load on new theme version so nothing breaks, but visually it could look different vs the app.
+- updated theme installed on nthuse app first, user data is saved with the new version and breaks on SSR render on the Page Builder API service
+
+A potential solution that we did not get around to could be to combine the themes and Page Builder API into a mono-repo, and have the nthuse app read the theme from there, the Page Builder API would be the source of truth.
+
+
+<figure>
+  <a href="/assets/nthuse/nthuse-theme-mono-api.svg" target="_blank" className="block p-3 bg-white">
+    <img width="772px" height="472px" className="max-w-full" src="/assets/nthuse/nthuse-theme-mono-api.svg" alt="diagram - Page Builder API the source of truth for themes consumed by the nthuse app" />
+    <span class="sr-only">Open in a new window</span>
+  </a>
+  <figcaption>Page Builder API the source of truth for themes consumed by the nthuse app</figcaption>
+</figure>
+
+
+## Impact and outcome
+
+> "The nthuse ad has generated over ten times as many applications as a standard job ad"
+> Karen Austen, mumsnet
+
+
+> Bupa Dental Care
+> The nthuse ads allowed us to bring our employer brand to the front of the jobseeker experience and showcase our culture, values and ethos in engaging new ways.
+> 135% increase in job ad views over 2 weeks
+>
+> "We more than doubled our application numbers in just two weeks."
+> Stephen Wood
+> Social Media and Attraction Manager, Bupa Dental Care
+
+> Madgex/nthuse recorded 50% higher conversion (application vs views) for nthuse branded job adverse versus a standard job advert
+
+In the following years the nthuse apps and services were merged into the main Madgex Job Board, unfortunately it proved too difficult to exist completely standalone in a competitive market.
+
+I'm very proud of building a large suite of applications and microservices that are still in use in various forms at Madgex today.
+
+- The Job advert Page Builder code evolved into many self-service Site Builder applications in the Madgex Job Board CMS, enabling Madgex clients to design their own pages and re-sell to their users without compromising on accessibility or complexity.
+- The Writing Coach became a drop-in vue.js Web Component as a standalone product.
+- The Social posts image generation powers the Job Board's job `og:image`, branded to the client.
+
+
+---------
+
+
+
 
 > Writing Coach
 > Take the guesswork out of writing your job ads. nthuse uses machine learning and natural language processing to help you write effective, inclusive job adverts.
 > Our Writing Coach is powered by millions of real-life job adverts from multiple sectors and industries across the globe. We use natural language processing to understand how language is used in job advertising and turn this into intelligent, reliable rules that help you write better job ads. Simple.
 
-> Bupa Dental Care
-> The nthuse ads allowed us to bring our employer brand to the front of the jobseeker experience and showcase our culture, values and ethos in engaging new ways.
-> We more than doubled our application numbers in just two weeks.
-> 135% increase in job ad views over 2 weeks
-> Stephen Wood
-> Social Media and Attraction Manager, Bupa Dental Care
 
-### Authorization
 
-- multiple pricing plan levels
-- multiple user role types
-- multi-tenanted management for recruiters & job board owners
+
 
 ### Features
 - Creative job adverts
@@ -98,16 +308,3 @@ It was both Madgex's diversification from the core Job Board products, and the n
   - Zapier integrations
 - Data feeds
 - Onboarding
-
-
-### On reflection
-
-In the following years the nthuse products were merged into the main Madgex Job Board as from a business perspective it was easier to sell to Madgex's large existing client base this way. 
-
-I'm very proud of building a large suite of applications and microservices that are still in use in various forms at Madgex today.
-
-- The Job advert creation page building code lead to many self-service Site Builder applications in the Madgex Job Board CMS, enabling Madgex clients to design their own pages and re-sell to their users.
-- The Writing Coach became a drop-in vue.js Web Component as a standalone product.
-- The Social posts image generation powers the Job Board's job `og:image`, branded to the client.
-
-If I were to do this project again I would now know...

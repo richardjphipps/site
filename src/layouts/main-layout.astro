@@ -3,7 +3,6 @@
 // https://docs.astro.build/en/basics/layouts/
 
 import SiteHead from '../components/SiteHead.astro';
-import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
@@ -15,10 +14,9 @@ import SiteHeader from '../components/SiteHeader.astro';
       <SiteHead />
     </slot>
   </head>
-  <body class="bg-white text-black bg-radial dark:bg-blue-950 dark:text-amber-100">
+  <body class="bg-white text-black bg-radial dark:bg-blue-950 dark:text-amber-100 pt-20">
     <div>
       <SiteHeader />
-      <SiteNav />
       <main>
         <slot />
       </main>

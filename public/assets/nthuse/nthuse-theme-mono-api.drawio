@@ -1,0 +1,66 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="l7IL0uY-ELFtFtgbl-xD">
+    <mxGraphModel dx="1424" dy="953" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="qigXJLF2QQaGX1Yehk6X-216" edge="1" parent="1" source="qigXJLF2QQaGX1Yehk6X-190" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="qigXJLF2QQaGX1Yehk6X-208">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qigXJLF2QQaGX1Yehk6X-190" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeWidth=1;fontSize=13;shadow=0;swimlaneLine=1;" value="nthuse app backend-for-frontend" vertex="1">
+          <mxGeometry height="340" width="500" x="750" y="320" as="geometry">
+            <mxRectangle height="30" width="80" x="254" y="60" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qigXJLF2QQaGX1Yehk6X-183" parent="qigXJLF2QQaGX1Yehk6X-190" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeWidth=1;fontSize=13;shadow=0;swimlaneLine=1;" value="nthuse app" vertex="1">
+          <mxGeometry height="170" width="320" x="139.99939393939394" y="119.99636363636353" as="geometry">
+            <mxRectangle height="30" width="80" x="254" y="60" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qigXJLF2QQaGX1Yehk6X-217" edge="1" parent="qigXJLF2QQaGX1Yehk6X-183" source="qigXJLF2QQaGX1Yehk6X-184" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-569.9993939393942" y="0.003636363636474016" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qigXJLF2QQaGX1Yehk6X-184" parent="qigXJLF2QQaGX1Yehk6X-183" style="whiteSpace=wrap;html=1;strokeWidth=1;fontSize=13;shadow=0;swimlaneLine=1;" value="Page Builder UI" vertex="1">
+          <mxGeometry height="60" width="120" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="qigXJLF2QQaGX1Yehk6X-218" edge="1" parent="qigXJLF2QQaGX1Yehk6X-183" source="qigXJLF2QQaGX1Yehk6X-185" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" x="0.1111" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="90" />
+              <mxPoint x="240" y="150" />
+              <mxPoint x="-570" y="150" />
+            </Array>
+            <mxPoint x="-569.9993939393942" y="0.003636363636474016" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qigXJLF2QQaGX1Yehk6X-185" parent="qigXJLF2QQaGX1Yehk6X-183" style="whiteSpace=wrap;html=1;strokeWidth=1;fontSize=13;shadow=0;swimlaneLine=1;" value="Page Builder Renderer" vertex="1">
+          <mxGeometry height="60" width="120" x="180" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="qigXJLF2QQaGX1Yehk6X-208" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeWidth=1;fontSize=13;shadow=0;swimlaneLine=1;" value="nuxt Renderer &amp;amp; API monorepo" vertex="1">
+          <mxGeometry height="410" width="540" x="50" y="40" as="geometry">
+            <mxRectangle height="30" width="80" x="254" y="60" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qigXJLF2QQaGX1Yehk6X-209" parent="qigXJLF2QQaGX1Yehk6X-208" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;strokeWidth=1;fontSize=13;shadow=0;swimlaneLine=1;" value="Theme" vertex="1">
+          <mxGeometry height="270" width="330" x="10" y="50" as="geometry">
+            <mxRectangle height="30" width="80" x="254" y="60" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qigXJLF2QQaGX1Yehk6X-210" parent="qigXJLF2QQaGX1Yehk6X-209" style="whiteSpace=wrap;html=1;strokeWidth=1;fontSize=13;shadow=0;swimlaneLine=1;" value="&lt;div&gt;Schema&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="qigXJLF2QQaGX1Yehk6X-211" parent="qigXJLF2QQaGX1Yehk6X-209" style="whiteSpace=wrap;html=1;strokeWidth=1;fontSize=13;shadow=0;swimlaneLine=1;" value="View" vertex="1">
+          <mxGeometry height="60" width="120" x="180" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="qigXJLF2QQaGX1Yehk6X-212" parent="qigXJLF2QQaGX1Yehk6X-209" style="whiteSpace=wrap;html=1;strokeWidth=1;fontSize=13;shadow=0;swimlaneLine=1;" value="Assets" vertex="1">
+          <mxGeometry height="60" width="120" x="180" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="qigXJLF2QQaGX1Yehk6X-213" parent="qigXJLF2QQaGX1Yehk6X-209" style="whiteSpace=wrap;html=1;strokeWidth=1;fontSize=13;shadow=0;swimlaneLine=1;" value="data migrations" vertex="1">
+          <mxGeometry height="60" width="120" x="20" y="160" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

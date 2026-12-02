@@ -16,10 +16,8 @@ export default defineConfig({
       provider: fontProviders.fontsource(),
       name: 'Inter',
       cssVariable: '--font-inter',
-      weights: [400, 500, 600, 700],
+      weights: ['100 900'], // this should be a variable font
       styles: ['normal'],
-      subsets: ['latin'],
-      formats: ['woff2'],
     },
   ],
 });

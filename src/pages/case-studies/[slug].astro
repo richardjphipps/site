@@ -28,6 +28,8 @@ const { Content } = await render(entry);
     keywords={entry.data.keywords.join(',')}
   />
   <article>
-    <Content />
+    <div class="px-5 mx-auto prose max-w-5xl dark:prose-invert">
+      <Content />
+    </div>
   </article>
 </MainLayout>

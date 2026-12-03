@@ -2,7 +2,7 @@
 title: nthuse - a modern complex vue.js/Nuxt SPA/SSR product | Richard Phipps;
 description: nthuse - modern complex TypeScript vue.js & nuxt SaaS products
 keywords: ['nthuse', 'employer branding', 'job adverts', 'madgex', 'SaaS', 'vue', vue.js', 'nuxt', 'node', 'Node.js', 'hapi.js']
-skills: ['TypeScript', 'vue.js', 'Nuxt', 'Node.js', 'jest', 'hapi.js', 'sass', 'tiptap', 'npm package publishing', 'Docker', 'AWS', 'CI/CD']
+skills: ['TypeScript', 'vue.js', 'Nuxt', 'vuex', 'pinia', 'Node.js', 'jest', 'hapi.js', 'sass', 'tiptap', 'npm package publishing', 'Docker', 'AWS', 'CI/CD']
 ---
 
 import { Image } from 'astro:assets';
@@ -10,6 +10,12 @@ import nthuseAppMermaid from '../../assets/images/nthuse/nthuse-app-mermaid.png'
 import nthuseArchitecture from '../../assets/images/nthuse/nthuse-architecture-simplified.png';
 import brandWizard from '../../assets/images/nthuse/brand-wizard.png';
 import madgexLogo from '../../assets/images/nthuse/madgex-logo.png';
+import dashboard from '../../assets/images/nthuse/dashboard.png';
+import pricingTable from '../../assets/images/nthuse/pricing-table.png';
+import editJob from '../../assets/images/nthuse/edit-job.png';
+import distribution from '../../assets/images/nthuse/distribution.png';
+import userRoles from '../../assets/images/nthuse/user-roles.png';
+import brandFonts from '../../assets/images/nthuse/brand-fonts.png';
 
 
 {/* nthuseColors: {
@@ -76,50 +82,60 @@ The nthuse product was a way for employers to improve their job board advertisin
 - multi-tenant employer company context switching for the same user
 - sharing on social platforms
 
-
-
 ## Frontend architectural overview
-
-This image shows a snapshot of the frontend microservices of nthuse.
-<a href={nthuseArchitecture.src} target="_blank">
-  <Image src={nthuseArchitecture} alt="simplified nthuse frontend microservices" />
-  <span class="sr-only">Click here to open diagram in a new window</span>
-</a>
+<figure>
+  <a href={nthuseArchitecture.src} target="_blank">
+    <Image src={nthuseArchitecture} alt="simplified nthuse frontend microservices" />
+    <span class="sr-only">Open in a new window</span>
+  </a>
+  <figcaption>This image shows a snapshot of the frontend microservices of nthuse.  Click to view full size in a new window</figcaption>
+</figure>
 
 I will mainly focus on the "main app", the nthuse SPA.
 
-### nthuse main app
+## nthuse main app
 
-This image shows a general overview of the routes and feature modules of the main nthuse SPA: 
-<a href={nthuseAppMermaid.src} target="_blank">
-  <Image src={nthuseAppMermaid} alt="nthuse app architecture" />
-  <span class="sr-only">Click here to open diagram in a new window</span>
-</a>
+<figure>
+  <a href={nthuseAppMermaid.src} target="_blank">
+    <Image src={nthuseAppMermaid} alt="nthuse app architecture" />
+    <span class="sr-only">Open in a new window</span>
+  </a>
+  <figcaption>This image shows a general overview of the routes and feature modules of the main nthuse vue.js SPA. Click to view full size in a new window</figcaption>
+</figure>
 
-- **Workspace and account:** dashboard, first-run brand wizard, company
-  selection, company profile and team management, user profile, and partner
-  channel connection.
-- **Jobs and reporting:** job list, standalone create/edit job pages,
-  cross-job analytics, and per-job analytics.
-- **Themes and publishing:** theme library and template preview; candidate lead
-  page and job-board post flows, each with theme selection, theme editing, job
-  editing, and preview. Candidate pages continue into promotion, social-post
-  assets, campaign tracking, and analytics; job-board posts continue into
-  channel selection, account connection, required questions, posting status,
-  and analytics.
-- **Brand and content library:** logos, colors, fonts (including font upload),
-  images, videos, social content, awards, locations, and testimonials/quotes.
-- **Commercial features:** subscription plan comparison, payment history,
-  credit-usage history, and company billing settings.
-- **social-post editor:** available behind a beta feature flag.
+### App overview
+
+- The first time a user logs in, they will see a brand-importing wizard, otherwise the Dashboard where they can access the most frequent user journeys.
+- **User account drawer** with company selection, company profile and team management, user profile,  partner channel connection and integrations (Madgex Job Boards,ATS, Zapier)
+- **Jobs and reporting** accessed via a job list, standalone create/edit job and incorporated in the candidate lead page and job-board post flows. Cross-job analytics and per-job analytics.
+- **Themes** accessed via a theme list, standalone Page Builder editor,and incorporated in the candidate lead page and job-board post flows.
+- **Candidate lead pages** flow continues into promotion, social-post assets, campaign tracking, and analytics
+- **job-board posts flow** continues into channel selection, account connection, required questions, posting status, and analytics.
+- **Brand and content library** lists and re-import/upload/edit for logos, colors, fonts, images, videos, social content, awards, locations, and testimonials/quotes.
+- **Billing:** subscription plan comparison, payment history, credit-usage history, and company billing settings.
+- **social image editor:** available behind a beta feature flag.
+
+### Why vue.js?
+
+<img width="128" height="128" className="mx-auto" src="/assets/vuejs-logo.svg" alt="vuejs logo" />
+
+Of course this was a preference of the lead frontend developer (now Architect) at Madgex, but unlike react, vue.js's reactivity is automatically tracked similar to signals (at the time vue.js used getter/setters, but moved to JavaScript Proxies) and components are not wholly re-rendered. This bakes in performance protection at the library-level that will continue to help in future maintenance, in addition to depending on code reviews, linting and performance testing. Simplicity, performance and developer experience were key reasons.
+
+This does mean we had less third-party libraries to choose from, and objectively JSX can be nicer to use when working with JS markup.
 
 
-### Main app user flow
-The job and theme workflow gives employers a guided path through **choose
-theme → edit theme → edit job → preview**. The same flow supports two output
-types: a candidate lead page and a job-board post. Employers can switch between
-the job and theme editors, preview the combined result, and share a preview
-link with a passcode.
+### User flows
+<Image src={dashboard} alt="nthuse dashboard showing candidate lead page and job-board post links" />
+
+Primary flows:
+- **create/edit job**: jobs lister -> standalone job details and description writing interface.
+- **create/edit theme**: theme lister -> standalone the Page Builder theme editor.
+- **candidate lead page** or **job-board post**: a UI that includes both job and theme editing in a tabbed setup, allowing users to linearly progress through the steps to post a job. Employers can switch between the job and theme editors, preview the combined result, and share a preview link with a passcode.
+
+Editing a theme which has been used on any number of job postings will populate a backend queue to re-render/deploy them with the updated design.
+
+<Image src={editJob} alt="nthuse editing a job in the job posting flow" />
+
 
 After preview, the path branches according to the publishing target:
 
@@ -128,10 +144,14 @@ After preview, the path branches according to the publishing target:
 - **Job-board post:** browse available boards, connect an account where needed,
   complete board-specific questions, and monitor posting status.
 
+<Image className="mx-auto" src={distribution} alt="nthuse job post distribution screen" />
+
+
 Analytics then brings reporting back into the product. Employers can review
 summary metrics such as views, applications, and conversion rate, filter
 results by time period and job status, and inspect results for a particular job
 or publishing channel.
+
 
 
 ## Authorisation
@@ -139,7 +159,9 @@ or publishing channel.
 ### User roles and pricing plans
 The user's session was tracked with a JWT, and inside the vue app we used the router's lifecycle guards to protect pages/routes based on the user role level, their pricing plan tier and beta feature flags (unleash). Certain UI components were also hidden or modified based on the user's access levels.
 
-As a user can be a part of multiple companies and switch between them, the authorisation was also multi-tenanted.
+The system was also multi-tenanted as a user can have multiple companies and switch between them.
+
+<Image className="mx-auto" src={userRoles} alt="nthuse user roles admin lister" />
 
 nthuse has three user roles: **Admin**, **Designer**, and **Standard user**. 
 
@@ -148,7 +170,9 @@ Admins can invite teammates, change another user's role, and remove users. Route
 - both designers and standard users are restricted from billing and company-profile routes. 
 
 ### Billing
-Billing is a product workflow and not just a pricing page. It covers subscription plans and upgrades, card-payment history credit usage and downgrade actions. 
+<Image className="mx-auto" src={pricingTable} alt="nthuse brand wizard importing employers brand assets" />
+
+Billing covers subscription plans and upgrades, card-payment history credit usage and downgrade actions. 
 Checkout summaries distinguish the first payment from the recurring monthly amount, show VAT and totals, and provide the
 next-payment date. 
 
@@ -177,6 +201,8 @@ Using colours from the CSS, the real useful visible colours can be filtered to c
 ### Fonts
 Unfortunately You cant rely on CSS declarations for fonts, as it is surprisingly common for developers to not register fonts correctly. 
 Instead, font file-types are detected with [magic bytes](https://en.wikipedia.org/wiki/List_of_file_signatures), and then it's metadata is read, then grouped into font families, attribute, weights and styles. Adobe and Google fonts can simply be parse via their URLs.
+
+<Image className="mx-auto" src={brandFonts} alt="nthuse brand fonts lister" />
 
 ### Other assets
 Logos and social images/data can be determined by their link `href`, and if an images dimensions are large enough it is worthwhile adding to the brand library.
@@ -263,6 +289,7 @@ I'm very proud of building a large suite of applications and microservices that 
 - The Social posts image generation powers the Job Board's job `og:image`, branded to the client.
 
 
+
 ---------
 
 
@@ -276,35 +303,7 @@ I'm very proud of building a large suite of applications and microservices that 
 
 
 
-### Features
-- Creative job adverts
-- Brand identity import
-- Content library
-- Editable themes
-- Premium themes
-- Writing Coach
-  - Writing score
-  - Spelling, grammar and typos
-  - Clarity, readability and jargon
-  - Biased or non-inclusive language
-  - Structure and format
-- Job posting and distribution
-- Candidate lead pages
-- Social posts
-- Banner ads
-- Email signatures
+### Features todo?
 - Custom domains
-- Custom analytics tags
-- Automated social and banner ad creation
-- Team notifications
-- Social sharing
-- Reporting
-- Real-time reporting dashboard
 - Custom campaign tracking URLs
-- Downloadable data
-- Integrations
-  - Madgex Job Boards
-  - ATS integrations
-  - Zapier integrations
-- Data feeds
 - Onboarding

@@ -2,6 +2,7 @@
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import MainLayout from '../../layouts/main-layout.astro';
 import SiteHead from '../../components/SiteHead.astro';
+import readingTime from 'reading-time';
 
 type Props = {
   entry: CollectionEntry<'caseStudies'>;
@@ -16,8 +17,8 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-
 const { Content } = await render(entry);
+const readingTimeMins = Math.ceil(readingTime(entry.body!).minutes);
 ---
 
 <MainLayout>
@@ -28,6 +29,9 @@ const { Content } = await render(entry);
     keywords={entry.data.keywords.join(',')}
   />
   <article>
+    <div>
+      Reading time: {readingTimeMins} {readingTimeMins === 1 ? 'min' : 'mins'}
+    </div>
     <div class="px-5 mx-auto prose max-w-5xl dark:prose-invert">
       <Content />
     </div>

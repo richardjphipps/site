@@ -13,7 +13,7 @@ export function ButtonToggleColorScheme({ iconMoon, iconSun }: Props) {
     'color-scheme',
     undefined,
   );
-  console.log('mediaIsDarkPrefered', mediaIsDarkPrefered);
+
   if (!mode) setMode(mediaIsDarkPrefered ? 'dark' : 'light');
 
   useEffect(() => {

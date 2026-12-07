@@ -16,7 +16,14 @@ export default defineConfig({
       provider: fontProviders.fontsource(),
       name: 'Inter',
       cssVariable: '--font-inter',
-      weights: ['100 900'], // this should be a variable font
+      weights: ['100 900'], // variable
+      styles: ['normal'],
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Young Serif',
+      cssVariable: '--font-young-serif',
+      weights: ['400'],
       styles: ['normal'],
     },
   ],

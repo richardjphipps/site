@@ -20,18 +20,15 @@ export function ButtonToggleColorScheme({ iconMoon, iconSun }: Props) {
     document.querySelector('html')?.classList.toggle('dark', mode === 'dark');
   }, [mode]);
 
-  const iconName =
-    mode === 'light' ? 'grommet-icons:sun' : 'grommet-icons:moon';
-
   function toggleColorMode() {
     setMode(mode === 'dark' ? 'light' : 'dark');
   }
   return (
     <button
       onClick={toggleColorMode}
-      className="text-2xl dark:hover:text-teal-500 dark:bg-site-blue border border-current/50 rounded-full p-1 leading-none cursor-pointer"
+      className="text-2xl border border-current/50 rounded-full p-1 leading-none cursor-pointer"
     >
-      {mode === 'dark' ? iconMoon : iconSun}
+      <span aria-hidden="true">{mode === 'dark' ? iconMoon : iconSun}</span>
       <span className="sr-only">
         Toggle theme button, current theme is: {mode}
       </span>

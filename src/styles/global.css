@@ -1,8 +1,213 @@
-@import "tailwindcss";
-@plugin "@tailwindcss/typography";
+@import 'tailwindcss';
 
-@theme  {
+@theme {
   --default-font-family: var(--font-inter);
+  --font-young-serif: var(--font-young-serif);
+
+  --color-theme-pale-yellow: #fff7f0;
+  --color-theme-off-black: #16140e;
+  --color-theme-sand: #dfd5c1;
+  --color-theme-brown: #221d16;
+  --color-theme-beige: #f6f4d2;
+  --color-theme-rust: #c05735;
+  --color-theme-forest: #1d3e35;
+  --color-theme-fungreen: #2d9578;
+  --color-theme-blush: #ffcad4;
+
+  --color-theme-eggshell: #f4f1de;
+  --color-theme-burnt-peach: #e07a5f;
+  --color-theme-twilight-indigo: #3d405b;
+  --color-theme-muted-teal: #81b29a;
+  --color-theme-apricot-cream: #f2cc8f;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+.bg-theme--rust {
+  --color-bg-theme: var(--color-theme-rust);
+  --color-bg-theme-100: lch(from var(--color-bg-theme) calc(l + 5) c h);
+  --color-bg-theme-900: lch(from var(--color-bg-theme) calc(l - 5) c h);
+}
+.bg-theme--forest {
+  --color-bg-theme: var(--color-theme-forest);
+  --color-bg-theme-100: lch(from var(--color-bg-theme) calc(l + 5) c h);
+  --color-bg-theme-900: lch(from var(--color-bg-theme) calc(l - 5) c h);
+}
+.bg-theme--fungreen {
+  --color-bg-theme: var(--color-theme-fungreen);
+  --color-bg-theme-100: lch(from var(--color-bg-theme) calc(l + 5) c h);
+  --color-bg-theme-900: lch(from var(--color-bg-theme) calc(l - 5) c h);
+}
+.bg-theme--sand {
+  --color-bg-theme: var(--color-theme-sand);
+  --color-bg-theme-100: lch(from var(--color-bg-theme) calc(l + 5) c h);
+  --color-bg-theme-900: lch(from var(--color-bg-theme) calc(l - 5) c h);
+}
+
+.bg-theme-radials {
+  background: var(--color-theme-blush);
+  background-image:
+    radial-gradient(
+      ellipse 60% 60% at 90% 90%,
+      var(--color-theme-fungreen) -50%,
+      transparent 125%
+    ),
+    radial-gradient(
+      ellipse 70% 70% at 0% 0%,
+      var(--color-theme-beige) -40%,
+      transparent 150%
+    );
+}
+/* .bg-theme-radials {
+  background:
+    radial-gradient(ellipse 50% 50% at 90% 90%, #ffe5d9 0%, transparent 100%),
+    radial-gradient(ellipse 60% 60% at 20% 10%, #ffcad4 0%, transparent 100%),
+    radial-gradient(ellipse 60% 60% at 50% 50%, #a2d2ff 0%, transparent 100%);
+} */
+.bg-theme-striped {
+  background-color: var(--color-bg-theme);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-bg-theme-900) 0px,
+    var(--color-bg-theme-900) 12px,
+    var(--color-bg-theme) 12px,
+    var(--color-bg-theme) 36px
+  );
+}
+
+.bg-theme-polka-dots {
+  background-color: var(--color-bg-theme);
+  background-image:
+    radial-gradient(var(--color-bg-theme-100) 3px, transparent 3px),
+    radial-gradient(var(--color-bg-theme-100) 3px, var(--color-bg-theme) 3px);
+  background-size: 20px 20px;
+  background-position:
+    0 0,
+    10px 10px;
+}
+
+.bg-theme-polka-pins {
+  background-color: var(--color-bg-theme);
+  background-image: radial-gradient(
+    var(--color-bg-theme-100) 2px,
+    var(--color-bg-theme) 2px
+  );
+  background-size: 20px 20px;
+}
+
+.bg-theme-pattern {
+  background-color: var(--color-bg-theme);
+  background-image:
+    radial-gradient(
+      var(--color-bg-theme-100) 17%,
+      var(--color-bg-theme) 18% 35%,
+      transparent 36.5%
+    ),
+    radial-gradient(
+      var(--color-bg-theme) 34%,
+      var(--color-bg-theme-100) 36% 68%,
+      transparent 70%
+    ),
+    repeating-linear-gradient(
+      45deg,
+      var(--color-bg-theme-100) -12.5% 12.5%,
+      var(--color-bg-theme) 0 37.5%
+    );
+  background-position:
+    -20px -20px,
+    20px 20px,
+    0 0,
+    0 0;
+  background-size:
+    80px 80px,
+    80px 80px,
+    40px 40px,
+    80px 80px;
+}
+
+.bg-theme-graph-dashed {
+  background-color: var(--color-bg-theme);
+  background-image:
+    radial-gradient(circle, var(--color-bg-theme-900) 0.8px, transparent 0.8px),
+    radial-gradient(circle, var(--color-bg-theme-900) 0.8px, transparent 0.8px);
+  background-size:
+    10px 80px,
+    80px 10px;
+  background-position:
+    -5px -20px,
+    -40px -5px;
+}
+
+/** for auto-generated HTML (mdx) */
+.prose {
+  font-size: 1rem;
+  line-height: 1.75;
+  h1 {
+    font-family: var(--font-young-serif);
+    @apply text-3xl md:text-5xl;
+    margin-top: 0;
+    margin-bottom: 1em;
+    color: var(--color-theme-fungreen);
+  }
+
+  h2 {
+    @apply text-2xl font-bold;
+    margin-top: 2em;
+    margin-bottom: 1em;
+  }
+
+  h3 {
+    @apply text-xl font-semibold;
+    margin-top: 1.6em;
+    margin-bottom: 0.6em;
+  }
+
+  p {
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+  }
+
+  ul {
+    list-style-type: disc;
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+    padding-inline-start: 1.625em;
+    li::marker {
+      color: var(--color-theme-fungreen);
+    }
+    li {
+      padding-inline-start: 0.375em;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+  }
+  code {
+    font-weight: 600;
+    font-size: 0.875em;
+  }
+
+  code::before,
+  code::after {
+    content: '`';
+  }
+
+  /* img,
+  video {
+    margin-top: 2em;
+    margin-bottom: 2em;
+  } */
+
+  figure {
+    margin-top: 2em;
+    margin-bottom: 2em;
+    > * {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+    figcaption {
+      font-size: 0.875em;
+      line-height: 1.4285714;
+      margin-top: 0.8571429em;
+    }
+  }
+}

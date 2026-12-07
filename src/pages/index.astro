@@ -1,9 +1,14 @@
 ---
+import { getCollection } from 'astro:content';
 import SharableLinks from '../components/SharableLinks.astro';
 import SiteHead from '../components/SiteHead.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import MainLayout from '../layouts/main-layout.astro';
+import SiteWrapper from '../components/SiteWrapper.astro';
 
 const { site } = Astro;
+
+const caseStudies = await getCollection('caseStudies');
 ---
 
 <MainLayout>
@@ -22,14 +27,33 @@ const { site } = Astro;
       })}
     />
   </SiteHead>
-  <section class="text-center mb-5">
-    <h1 class="text-3xl my-12">Senior Fullstack Engineer</h1>
-    <SharableLinks />
+
+  <SiteHeader slot="header" positionFixed={true} />
+
+  <section class="text-center pt-36 pb-28 md:pt-60 md:pb-56 mb-5 bg-theme-radials text-theme-brown">
+    <SiteWrapper>
+      <h1 class="mb-12">
+        <span class="font-young-serif text-5xl md:text-7xl">
+          Richard Phipps
+        </span>
+        <br />
+        <span class="text-3xl md:text-5xl">Senior Fullstack Engineer</span>
+      </h1>
+      <SharableLinks />
+    </SiteWrapper>
   </section>
 
   <section class="mb-5">
-    <h2 class="my-12" id="case-studies">
-      Case Studies
-    </h2>
+    <SiteWrapper>
+      <h2 class="my-12" id="case-studies">
+        Case Studies
+      </h2>
+      {caseStudies.map((entry) => (
+        <>
+          <a href={`/case-studies/${entry.id}`}>{entry.data.title}</a>
+          <br />
+        </>
+      ))}
+    </SiteWrapper>
   </section>
 </MainLayout>

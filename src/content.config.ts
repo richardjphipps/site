@@ -12,6 +12,7 @@ export const collections = {
     schema: z.object({
       title: z.string(),
       description: z.string(),
+      priority: z.int().default(9999),
       keywords: z.array(z.string()),
     }),
   }),

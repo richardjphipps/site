@@ -1,6 +1,7 @@
 ---
-title: nthuse - a modern complex vue.js/Nuxt SPA/SSR product | Richard Phipps;
+title: nthuse - a modern complex vue.js/Nuxt SPA/SSR product | Richard Phipps
 description: nthuse - modern complex TypeScript vue.js & nuxt SaaS products
+priority: 2
 keywords: ['nthuse', 'employer branding', 'job adverts', 'madgex', 'SaaS', 'vue', vue.js', 'nuxt', 'node', 'Node.js', 'hapi.js']
 skills: ['TypeScript', 'vue.js', 'Nuxt', 'vuex', 'pinia', 'Node.js', 'jest', 'hapi.js', 'sass', 'tiptap', 'npm package publishing', 'Docker', 'AWS', 'CI/CD']
 ---
@@ -27,16 +28,17 @@ red: #ff5763,
 writingCoachBlue: #0095ff
 
 } */}
-<hgroup>
 
-# nthuse 
-<p class="strapline">Building modern complex vue.js & nuxt SaaS apps and TypeScript microservices under the "nthuse" project, for a 20 year Job Board industry veteran Madgex.</p>
+<hgroup>
+  # nthuse 
+  <p class="strapline">Building modern complex vue.js & nuxt SaaS apps and TypeScript microservices under the "nthuse" project, for a 20 year Job Board industry veteran Madgex.</p>
 </hgroup>
 
-<video className="max-w-2xl mx-auto" controls muted autoplay loop width="1920" height="1080" loading="lazy" >
+<div class="bg-theme-striped bg-theme--sand p-3 mx-auto">
+<video controls muted autoplay loop width="1920" height="1080" loading="lazy" >
   <source src="/assets/nthuse/nthuse-intro.mp4" type="video/mp4" />
 </video>
-
+</div>
 ## Summary
 - I helped develop `vue.js` and `nuxt` apps and `TypeScript` microservices from ideation to production that powered the nthuse project, and are still in use at Madgex today.
 - complex SPA apps with gated content & access/authorisation via user roles and pricing tiers. Multi-tenanted administration, deployment and integration.
@@ -54,7 +56,7 @@ writingCoachBlue: #0095ff
 ## My role
 I had just joined Madgex as a frontend developer for new products and services. 
 
-For this project I worked with Madgex's lead frontend developer in a highly collaborative cross-functional team with 2 UX/Design, 2 Backend developers and Marketing, the team was headed by Madgex company owners Glenn Jones and Dan Meadows.
+For this project I worked with Madgex's lead frontend developer in a highly collaborative cross-functional team with 2 UX/Design, 2 Backend developers and Marketing, the team was headed by Madgex company Directors Glenn Jones and Dan Meadows.
 
 I was fortunate enough to be involved from the beginning, from ideation, cyclical agile development responding to real user testing, and integration with the core Madgex platform.
 
@@ -129,7 +131,7 @@ This does mean we had less third-party libraries to choose from, and subjectivel
 - **Candidate lead pages** flow continues into promotion, social-post assets, campaign tracking, and analytics
 - **job-board posts** flow continues into channel selection, account connection, required questions, posting status, and analytics.
 
-<video className="max-w-2xl mx-auto" controls muted autoplay loop width="2787" height="2106" loading="lazy">
+<video className=" mx-auto" controls muted autoplay loop width="2787" height="2106" loading="lazy">
   <source src="/assets/nthuse/flow-edit-theme.mp4" type="video/mp4" />
 </video>
 
@@ -141,7 +143,7 @@ This does mean we had less third-party libraries to choose from, and subjectivel
 
 Editing and saving a theme which is already in use by any number of job postings will alert the user, and on the backend populate a queue to re-render/deploy them with the updated design.
 
-<video className="max-w-2xl mx-auto" controls muted autoplay loop width="2787" height="2106" loading="lazy">
+<video className=" mx-auto" controls muted autoplay loop width="2787" height="2106" loading="lazy">
   <source src="/assets/nthuse/flow-edit-job.mp4" type="video/mp4" />
 </video>
 
@@ -154,36 +156,20 @@ After preview, the path branches according to the publishing target:
 
 <Image className="mx-auto" src={distribution} alt="nthuse job post distribution screen" />
 
-Analytics then brings reporting back into the product. Employers can review
-summary metrics such as views, applications, and conversion rate, filter
-results by time period and job status, and inspect results for a particular job
-or publishing channel.
 
-
-## Authorisation
-
-### User roles and pricing plans
+### Authorisation - User roles and pricing plans
 The user's session was tracked with a JWT, and inside the vue app we used the router's lifecycle guards to protect pages/routes based on the user role level, their pricing plan tier and beta feature flags (unleash). Certain UI components were also hidden or modified based on the user's access levels.
 
 The system was also multi-tenanted as a user can have multiple companies and switch between them.
 
 <Image className="mx-auto" src={userRoles} alt="nthuse user roles admin list" />
 
-nthuse has three user roles: **Admin**, **Designer**, and **Standard user**. 
-
-Admins can invite teammates, change another user's role, and remove users. Route-level access rules then tailor the workspace: 
-- designers are restricted from the jobs list, standalone job-editor routes, and distribution screens
-- both designers and standard users are restricted from billing and company-profile routes. 
 
 ### Billing
+Users could provide and setup their billing information within the job posting flow, or in the billing area. The payment integration was WorldPay and as we decided to style the HTML payment form, we created an extremely minimal PCI-compliant service which had 0 dependencies, for easy auditing.
 <Image className="mx-auto" src={pricingTable} alt="nthuse brand wizard importing employers brand assets" />
 
-Billing covers subscription plans and upgrades, card-payment history credit usage and downgrade actions. 
-Checkout summaries distinguish the first payment from the recurring monthly amount, show VAT and totals, and provide the
-next-payment date. 
-
-Employers can review payment records and download PDF invoices, update their VAT invoice address, and inspect credit-usage entries by
-job and job board. The interface also surfaces subscription-payment failure and expiring-card warnings.
+Billing covers subscription plans and upgrades, card-payment history credit usage and it was possible to downgrade a subscription as well as upgrade.The
 
 ## Frictionless brand importing - parsing branding from employer's websites
 For an employer it could be quite laborious to build up a brand library, even before getting to create job adverts.
@@ -195,8 +181,8 @@ To automated this process we asked the user for a URL of a web page (such as the
 The content was cached as running a whole browser and fetching content can take some time, rather than Redis, the content was stored in AWS S3 as it contained media data.
 This was only the first stage, next came parsing and understanding using parser APIs.
 
-> Initially each parser was a separate microservice, but this was costly as the service is idle most of the time, and the parsers needed to interact with each other which added complexity.
-> The parser code was converted into mono-repo containing packages (for reuse elsewhere), and a single API service was created as a single point of access, less horizontal scaling and more vertical via AWS autoscaling.
+Initially each parser was a separate microservice, but this was costly as the service is idle most of the time, and the parsers needed to interact with each other which added complexity.
+The parser code was converted into mono-repo containing packages (for reuse elsewhere), and a single API service was created as a single point of access, less horizontal scaling and more vertical via AWS autoscaling.
 
 
 ### Colours
@@ -229,8 +215,6 @@ Less settings also means the user can't create an in-accessible ugly design.
 - Theme selection, page customization, job editing, and preview are coordinated in a single flow, with the app's router keeping track the current step in the URL - this means the URL is shareable with other users such as a Design role user.
 - One theme can be used my many job postings, the theme editor checks whether a template is used by live job postings and offers save, duplicate, or discard flows.
 
-
-
 ### What is a theme?
 <figure>
   <a href="/assets/nthuse/nthuse-theme-package.svg" target="_blank"  className="block p-3 bg-white">
@@ -245,19 +229,6 @@ A Theme contains a schema (data model, version number, "sections", form field ty
 This is read on both the server and the client to ensure solid validation, sanitisation and correct data model version running migrations if needed.
 
 The form fields can have children which can be an array of more fields. The Page Builder and Schema support infinite recursive structure, but of course we kept the depth shallow for the user experience.
-
-### Job editor - "Writing Coach"
-<Image src={editJob} alt="nthuse editing a job in the job posting flow" />
-> Take the guesswork out of writing your job ads. nthuse uses machine learning and natural language processing to help you write effective, inclusive job adverts.
-
-
-> Our Writing Coach is powered by millions of real-life job adverts from multiple sectors and industries across the globe. We use natural language processing to understand how language is used in job advertising and turn this into intelligent, reliable rules that help you write better job ads.
-
-The editing of the job description used a vue.js wrapper around `tiptap/prosemirror`, this not only allowed rich text editing but also custom marking of words, normally these would be spelling mistakes squiggles, but nthuse also had a machine learning natural language API to determine inclusivity, clarity and structure. The API would ingest the text, and return character numbers to begin and end the marking of a word so squiggles could appear below the words.
-
-Navigation is intercepted when job or theme edits are dirty. Before preview, the job is fully validated; validation errors can take the employer back to the relevant editor.
-
-
 
 
 ### Theme deployment difficulties
@@ -274,6 +245,17 @@ A potential solution that we did not get around to could be to combine the theme
   </a>
   <figcaption>Page Builder API the source of truth for themes consumed by the nthuse app</figcaption>
 </figure>
+
+## Job editor - "Writing Coach"
+<Image src={editJob} alt="nthuse editing a job in the job posting flow" />
+> Take the guesswork out of writing your job ads. nthuse uses machine learning and natural language processing to help you write effective, inclusive job adverts.
+
+
+> Our Writing Coach is powered by millions of real-life job adverts from multiple sectors and industries across the globe. We use natural language processing to understand how language is used in job advertising and turn this into intelligent, reliable rules that help you write better job ads.
+
+The editing of the job description used a vue.js wrapper around `tiptap/prosemirror`, this not only allowed rich text editing but also custom marking of words, normally these would be spelling mistakes squiggles, but nthuse also had a machine learning natural language API to determine inclusivity, clarity and structure. The API would ingest the text, and return character numbers to begin and end the marking of a word so squiggles could appear below the words.
+
+Navigation is intercepted when job or theme edits are dirty. Before preview, the job is fully validated; validation errors can take the employer back to the relevant editor.
 
 
 ## Impact and outcome
@@ -301,15 +283,3 @@ I'm very proud of building a large suite of applications and microservices that 
 
 > Madgex/nthuse recorded 50% higher conversion (application vs views) for nthuse branded job adverse versus a standard job advert
 
-
----------
-
-
-
-
-
-
-### Features todo?
-- Custom domains
-- Custom campaign tracking URLs
-- Onboarding

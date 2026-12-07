@@ -3,6 +3,7 @@ import { type CollectionEntry, getCollection, render } from 'astro:content';
 import MainLayout from '../../layouts/main-layout.astro';
 import SiteHead from '../../components/SiteHead.astro';
 import readingTime from 'reading-time';
+import SiteWrapper from '../../components/SiteWrapper.astro';
 
 type Props = {
   entry: CollectionEntry<'caseStudies'>;
@@ -29,11 +30,15 @@ const readingTimeMins = Math.ceil(readingTime(entry.body!).minutes);
     keywords={entry.data.keywords.join(',')}
   />
   <article>
-    <div>
-      Reading time: {readingTimeMins} {readingTimeMins === 1 ? 'min' : 'mins'}
-    </div>
-    <div class="px-5 mx-auto prose max-w-5xl dark:prose-invert">
-      <Content />
-    </div>
+    <SiteWrapper>
+      <!-- dark:prose-invert -->
+      <div class="p-5 mx-auto prose max-w-5xl">
+        <div class="text-right">
+          Reading time: {readingTimeMins}{' '}
+          {readingTimeMins === 1 ? 'min' : 'mins'}
+        </div>
+        <Content />
+      </div>
+    </SiteWrapper>
   </article>
 </MainLayout>

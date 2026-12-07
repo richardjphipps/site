@@ -14,9 +14,11 @@ import SiteHeader from '../components/SiteHeader.astro';
       <SiteHead />
     </slot>
   </head>
-  <body class="bg-white text-black bg-radial dark:bg-blue-950 dark:text-amber-100 pt-20">
+  <body class="bg-theme-pale-yellow text-theme-brown">
     <div>
-      <SiteHeader />
+      <slot name="header">
+        <SiteHeader />
+      </slot>
       <main>
         <slot />
       </main>

@@ -3,18 +3,19 @@ import { isCurrentPage } from '../utils/is-current-page.ts';
 
 const navLinks: { label: string; href: string }[] = [
   { label: 'Case Studies', href: '/#case-studies' },
+  { label: 'Contact', href: 'mailto:me@richardjphipps.co.uk' },
 ];
 ---
 
 <nav>
-  <ul>
+  <ul class="flex gap-6">
     {navLinks.map((navLink) => (
       <li>
         <a
           class:list={[
-            'hover:decoration-0 underline decoration-2',
+            'hover:decoration-2 decoration-theme-forest hover:underline leading-none',
             isCurrentPage(Astro.url, navLink.href)
-              ? 'decoration-teal-500'
+              ? ' underline decoration-2'
               : null,
           ]}
           aria-current={isCurrentPage(Astro.url, navLink.href) ? 'page' : null}

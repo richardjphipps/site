@@ -1,28 +1,51 @@
 ---
-import { isCurrentPage } from '../utils/is-current-page.ts';
+import type { SvgComponent } from 'astro/types';
+import { isCurrentPage } from '../utils/is-current-page.js';
+import IconLinkedin from '../assets/icons/mdi--linkedin.svg';
+import IconEmail from '../assets/icons/mdi--email.svg';
 
-const navLinks: { label: string; href: string }[] = [
-  { label: 'Case Studies', href: '/#case-studies' },
-  { label: 'Contact', href: 'mailto:me@richardjphipps.co.uk' },
-];
+export const navLinks: { label: string; href: string; Icon?: SvgComponent }[] =
+  [
+    { label: 'Case Studies', href: '/#case-studies' },
+    {
+      label: 'Linkedin',
+      href: 'https://www.linkedin.com/in/richard-j-phipps/',
+      Icon: IconLinkedin,
+    },
+    {
+      label: 'Contact',
+      href: 'mailto:me@richardjphipps.co.uk',
+      Icon: IconEmail,
+    },
+  ];
 ---
 
 <nav>
-  <ul class="flex gap-6">
-    {navLinks.map((navLink) => (
-      <li>
+  <ul
+    class="flex flex-col md:flex-row md:items-center md:gap-6"
+    aria-label="Main site navigation"
+  >
+    {navLinks.map(({ href, label, Icon }) => (
+      <li class="border-b border-current md:border-b-0">
         <a
           class:list={[
-            'hover:decoration-2 decoration-theme-forest hover:underline leading-none',
-            isCurrentPage(Astro.url, navLink.href)
-              ? ' underline decoration-2'
-              : null,
+            'px-4 py-8 md:p-0 flex items-center gap-1 hover:decoration-2 decoration-theme-seagrass-600 hover:underline leading-none',
+            isCurrentPage(Astro.url, href) ? ' underline decoration-2' : null,
           ]}
-          aria-current={isCurrentPage(Astro.url, navLink.href) ? 'page' : null}
-          class="link"
-          href={navLink.href}
+          aria-current={isCurrentPage(Astro.url, href) ? 'page' : null}
+          href={href}
         >
-          {navLink.label}
+          {Icon ? (
+            <Icon
+              aria-hidden
+              width={20}
+              height={20}
+              class="hidden md:block flex-none w-5"
+            />
+          ) : (
+            ''
+          )}
+          {label}
         </a>
       </li>
     ))}

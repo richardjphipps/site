@@ -30,14 +30,16 @@ const caseStudies = await getCollection('caseStudies');
 
   <SiteHeader slot="header" positionFixed={true} />
 
-  <section class="text-center pt-36 pb-28 md:pt-60 md:pb-56 mb-5 bg-theme-radials text-theme-brown">
+  <section class="text-center flex justify-center items-center mb-5 h-lvh bg-theme-radials text-theme-beige-950">
     <SiteWrapper>
       <h1 class="mb-12">
         <span class="font-young-serif text-5xl md:text-7xl">
           Richard Phipps
         </span>
         <br />
-        <span class="text-3xl md:text-5xl">Senior Fullstack Engineer</span>
+        <span class="text-3xl md:text-5xl text-theme-beige-900">
+          Senior Fullstack Engineer
+        </span>
       </h1>
       <SharableLinks />
     </SiteWrapper>
@@ -45,15 +47,25 @@ const caseStudies = await getCollection('caseStudies');
 
   <section class="mb-5">
     <SiteWrapper>
-      <h2 class="my-12" id="case-studies">
+      <h2
+        class="my-12 font-young-serif text-3xl md:text-5xl text-theme-seagrass-600"
+        id="case-studies"
+      >
         Case Studies
       </h2>
-      {caseStudies.map((entry) => (
-        <>
-          <a href={`/case-studies/${entry.id}`}>{entry.data.title}</a>
-          <br />
-        </>
-      ))}
+      <div class="grid grid-cols-2 gap-4">
+        {caseStudies
+          .filter((entry) => entry.data.isPublished)
+          .map((entry) => (
+            <a
+              class="p-3 text-theme-beige-950 bg-theme-beige-100 border rounded-xl border-theme-beige-200"
+              href={`/case-studies/${entry.id}`}
+            >
+              <h3 class="font-bold text-lg mb-3">{entry.data.title}</h3>
+              <p>{entry.data.description}</p>
+            </a>
+          ))}
+      </div>
     </SiteWrapper>
   </section>
 </MainLayout>

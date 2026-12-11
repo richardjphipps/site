@@ -1,6 +1,9 @@
 ---
-title: nthuse - a modern complex vue.js/Nuxt SPA/SSR product | Richard Phipps
-description: nthuse - modern complex TypeScript vue.js & nuxt SaaS products
+metaTitle: nthuse - a modern complex vue.js/Nuxt SPA/SSR product | Richard Phipps
+metaDescription: modern complex TypeScript vue.js & nuxt SaaS products
+title: nthuse
+description: Building modern complex vue.js & nuxt SaaS apps and TypeScript microservices under the "nthuse" project, for a 20 year Job Board industry veteran Madgex.
+isPublished: true
 priority: 2
 keywords: ['nthuse', 'employer branding', 'job adverts', 'madgex', 'SaaS', 'vue', vue.js', 'nuxt', 'node', 'Node.js', 'hapi.js']
 skills: ['TypeScript', 'vue.js', 'Nuxt', 'vuex', 'pinia', 'Node.js', 'jest', 'hapi.js', 'sass', 'tiptap', 'npm package publishing', 'Docker', 'AWS', 'CI/CD']
@@ -30,15 +33,14 @@ writingCoachBlue: #0095ff
 } */}
 
 <hgroup>
-  # nthuse 
-  <p class="strapline">Building modern complex vue.js & nuxt SaaS apps and TypeScript microservices under the "nthuse" project, for a 20 year Job Board industry veteran Madgex.</p>
+  # {frontmatter.title} 
+  <p class="strapline">{frontmatter.description}</p>
 </hgroup>
 
-<div class="bg-theme-striped bg-theme--sand p-3 mx-auto">
 <video controls muted autoplay loop width="1920" height="1080" loading="lazy" >
   <source src="/assets/nthuse/nthuse-intro.mp4" type="video/mp4" />
 </video>
-</div>
+
 ## Summary
 - I helped develop `vue.js` and `nuxt` apps and `TypeScript` microservices from ideation to production that powered the nthuse project, and are still in use at Madgex today.
 - complex SPA apps with gated content & access/authorisation via user roles and pricing tiers. Multi-tenanted administration, deployment and integration.
@@ -113,9 +115,9 @@ I will mainly focus on the "main app", the nthuse SPA.
 
 <img width="128" height="128" className="mx-auto" src="/assets/vuejs-logo.svg" alt="vuejs logo" />
 
-Of course this was a preference of the lead frontend developer (now Architect) at Madgex, but unlike react, vue.js's reactivity is automatically tracked similar to signals (at the time vue.js used getter/setters, but moved to JavaScript Proxies) and components are not wholly re-rendered. This bakes in performance protection at the library-level that will continue to help in future maintenance, in addition to depending on code reviews, linting and performance testing. Simplicity, performance and developer experience were key reasons.
+Of course this was a preference of the lead frontend developer (now Architect) at Madgex, but unlike react, vue.js's reactivity is automatically tracked similar to signals (at the time vue.js used getter/setters, but moved to JavaScript Proxies) and components are not wholly re-rendered. This bakes in performance protection at the library-level that will continue to help in future maintenance, in addition to depending on code reviews, linting and performance testing. 
 
-This does mean we had less third-party libraries to choose from, and subjectively JSX can be nicer to use when working with JS markup.
+Simplicity, performance and developer experience were key reasons. This does mean we had less third-party libraries to choose from.
 
 
 ### App overview & User flows
@@ -270,16 +272,14 @@ I'm very proud of building a large suite of applications and microservices that 
 
 ### A few quotes
 > "The nthuse ad has generated over ten times as many applications as a standard job ad"
-> Karen Austen, mumsnet
+> <cite> Karen Austen, mumsnet</cite>
 
 
-> Bupa Dental Care
+> Bupa Dental Care<br/>
 > The nthuse ads allowed us to bring our employer brand to the front of the jobseeker experience and showcase our culture, values and ethos in engaging new ways.
-> 135% increase in job ad views over 2 weeks
->
+
 > "We more than doubled our application numbers in just two weeks."
-> Stephen Wood
-> Social Media and Attraction Manager, Bupa Dental Care
+> <cite> Stephen Wood, Social Media and Attraction Manager, Bupa Dental Care</cite>
 
 > Madgex/nthuse recorded 50% higher conversion (application vs views) for nthuse branded job adverse versus a standard job advert
 

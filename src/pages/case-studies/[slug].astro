@@ -11,10 +11,12 @@ type Props = {
 
 export async function getStaticPaths() {
   const caseStudies = await getCollection('caseStudies');
-  return caseStudies.map((entry) => ({
-    params: { slug: entry.id },
-    props: { entry },
-  }));
+  return caseStudies
+    .filter((entry) => entry.data.isPublished)
+    .map((entry) => ({
+      params: { slug: entry.id },
+      props: { entry },
+    }));
 }
 
 const { entry } = Astro.props;
@@ -25,15 +27,15 @@ const readingTimeMins = Math.ceil(readingTime(entry.body!).minutes);
 <MainLayout>
   <SiteHead
     slot="head"
-    title={entry.data.title}
-    description={entry.data.description}
+    title={entry.data.metaTitle}
+    description={entry.data.metaDescription}
     keywords={entry.data.keywords.join(',')}
   />
   <article>
     <SiteWrapper>
       <!-- dark:prose-invert -->
-      <div class="p-5 mx-auto prose max-w-5xl">
-        <div class="text-right">
+      <div class="mx-auto prose max-w-4xl">
+        <div class="text-right text-sm">
           Reading time: {readingTimeMins}{' '}
           {readingTimeMins === 1 ? 'min' : 'mins'}
         </div>

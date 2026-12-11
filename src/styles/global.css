@@ -4,132 +4,191 @@
   --default-font-family: var(--font-inter);
   --font-young-serif: var(--font-young-serif);
 
-  --color-theme-pale-yellow: #fff7f0;
-  --color-theme-off-black: #16140e;
-  --color-theme-sand: #dfd5c1;
-  --color-theme-brown: #221d16;
-  --color-theme-beige: #f6f4d2;
-  --color-theme-rust: #c05735;
-  --color-theme-forest: #1d3e35;
-  --color-theme-fungreen: #2d9578;
-  --color-theme-blush: #ffcad4;
+  --color-theme-beige-50: #fff7f0;
+  --color-theme-beige-100: #f0e9e2;
+  --color-theme-beige-200: #ded8d1;
+  --color-theme-beige-300: #c5bfba;
+  --color-theme-beige-400: #a39e9a;
+  --color-theme-beige-500: #8f8a87;
+  --color-theme-beige-600: #7c7975;
+  --color-theme-beige-700: #686562;
+  --color-theme-beige-800: #565351;
+  --color-theme-beige-900: #464543;
+  --color-theme-beige-950: #2b2a2a;
 
-  --color-theme-eggshell: #f4f1de;
-  --color-theme-burnt-peach: #e07a5f;
-  --color-theme-twilight-indigo: #3d405b;
-  --color-theme-muted-teal: #81b29a;
-  --color-theme-apricot-cream: #f2cc8f;
+  --color-theme-seagrass-50: #f3f9f6;
+  --color-theme-seagrass-100: #dfeee8;
+  --color-theme-seagrass-200: #c6e0d6;
+  --color-theme-seagrass-300: #a0ccbb;
+  --color-theme-seagrass-400: #6ab098;
+  --color-theme-seagrass-500: #459e83;
+  --color-theme-seagrass-600: #2d9578;
+  --color-theme-seagrass-700: #28755e;
+  --color-theme-seagrass-800: #24604e;
+  --color-theme-seagrass-900: #214f41;
+  --color-theme-seagrass-950: #183028;
+
+  --color-theme-blue-50: #f0fafa;
+  --color-theme-blue-100: #d5f0f1;
+  --color-theme-blue-200: #b2e4e5;
+  --color-theme-blue-300: #42c6c9;
+  --color-theme-blue-400: #3eb4b6;
+  --color-theme-blue-500: #399c9e;
+  --color-theme-blue-600: #358889;
+  --color-theme-blue-700: #2f7173;
+  --color-theme-blue-800: #2a5d5e;
+  --color-theme-blue-900: #244d4e;
+  --color-theme-blue-950: #1a2e2f;
+
+  --color-theme-blush-50: #fff5f6;
+  --color-theme-blush-100: #ffe1e7;
+  --color-theme-blush-200: #ffcad4;
+  --color-theme-blush-300: #e1b2bb;
+  --color-theme-blush-400: #ba949c;
+  --color-theme-blush-500: #a28288;
+  --color-theme-blush-600: #8d7176;
+  --color-theme-blush-700: #755e63;
+  --color-theme-blush-800: #604e52;
+  --color-theme-blush-900: #504144;
+  --color-theme-blush-950: #302829;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-.bg-theme--rust {
-  --color-bg-theme: var(--color-theme-rust);
-  --color-bg-theme-100: lch(from var(--color-bg-theme) calc(l + 5) c h);
-  --color-bg-theme-900: lch(from var(--color-bg-theme) calc(l - 5) c h);
+@property --radialGreen2X {
+  syntax: '<length> | <percentage>';
+  inherits: true;
+  initial-value: -40%;
 }
-.bg-theme--forest {
-  --color-bg-theme: var(--color-theme-forest);
-  --color-bg-theme-100: lch(from var(--color-bg-theme) calc(l + 5) c h);
-  --color-bg-theme-900: lch(from var(--color-bg-theme) calc(l - 5) c h);
-}
-.bg-theme--fungreen {
-  --color-bg-theme: var(--color-theme-fungreen);
-  --color-bg-theme-100: lch(from var(--color-bg-theme) calc(l + 5) c h);
-  --color-bg-theme-900: lch(from var(--color-bg-theme) calc(l - 5) c h);
-}
-.bg-theme--sand {
-  --color-bg-theme: var(--color-theme-sand);
-  --color-bg-theme-100: lch(from var(--color-bg-theme) calc(l + 5) c h);
-  --color-bg-theme-900: lch(from var(--color-bg-theme) calc(l - 5) c h);
+@property --radialGreen2Y {
+  syntax: '<length> | <percentage>';
+  inherits: true;
+  initial-value: 130%;
 }
 
+@property --radialGreenX {
+  syntax: '<length> | <percentage>';
+  inherits: true;
+  initial-value: 90%;
+}
+@property --radialGreenY {
+  syntax: '<length> | <percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+@property --radialBeigeX {
+  syntax: '<length> | <percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+@property --radialBeigeY {
+  syntax: '<length> | <percentage>';
+  inherits: true;
+  initial-value: 90%;
+}
+
+@keyframes radialMove {
+  0% {
+    --radialGreenX: 90%;
+    --radialGreenY: 0%;
+    --radialBeigeX: 50%;
+    --radialBeigeY: 90%;
+    --radialGreen2X: -40%;
+    --radialGreen2Y: 130%;
+  }
+  33% {
+    --radialBeigeX: 80%;
+    --radialBeigeY: 80%;
+    --radialGreen2X: -10%;
+    --radialGreen2Y: 100%;
+  }
+  66% {
+    --radialGreenX: 120%;
+    --radialGreenY: -30%;
+    --radialBeigeX: 80%;
+    --radialBeigeY: 80%;
+  }
+
+  100% {
+    --radialGreenX: 90%;
+    --radialGreenY: 0%;
+    --radialBeigeX: 50%;
+    --radialBeigeY: 90%;
+    --radialGreen2X: -40%;
+    --radialGreen2Y: 130%;
+  }
+}
 .bg-theme-radials {
-  background: var(--color-theme-blush);
+  background-size: cover;
+  background-color: var(--color-theme-blush-200);
   background-image:
     radial-gradient(
-      ellipse 60% 60% at 90% 90%,
-      var(--color-theme-fungreen) -50%,
+      ellipse 60% 60% at var(--radialGreenX) var(--radialGreenY),
+      var(--color-theme-seagrass-600) -30%,
       transparent 125%
     ),
     radial-gradient(
-      ellipse 70% 70% at 0% 0%,
-      var(--color-theme-beige) -40%,
-      transparent 150%
+      ellipse 50% 50% at var(--radialBeigeX) var(--radialBeigeY),
+      var(--color-theme-beige-50) -40%,
+      transparent 125%
+    ),
+    radial-gradient(
+      ellipse 60% 60% at var(--radialGreen2X) var(--radialGreen2Y),
+      var(--color-theme-seagrass-600) -30%,
+      transparent 125%
     );
+  animation: radialMove 10s infinite cubic-bezier(0.42, 0, 0.58, 1);
 }
-/* .bg-theme-radials {
-  background:
-    radial-gradient(ellipse 50% 50% at 90% 90%, #ffe5d9 0%, transparent 100%),
-    radial-gradient(ellipse 60% 60% at 20% 10%, #ffcad4 0%, transparent 100%),
-    radial-gradient(ellipse 60% 60% at 50% 50%, #a2d2ff 0%, transparent 100%);
-} */
+
+.bg-theme--blush {
+  --color-bg-base: var(--color-theme-blush-200);
+  --color-bg-light: lch(from var(--color-bg-base) calc(l + 5) c h);
+  --color-bg-dark: lch(from var(--color-bg-base) calc(l - 5) c h);
+}
+
+.bg-theme--seagrass {
+  --color-bg-base: var(--color-theme-seagrass-600);
+  --color-bg-light: lch(from var(--color-bg-base) calc(l + 5) c h);
+  --color-bg-dark: lch(from var(--color-bg-base) calc(l - 5) c h);
+}
+.bg-theme--beige {
+  --color-bg-base: var(--color-theme-beige-50);
+  --color-bg-light: lch(from var(--color-bg-base) calc(l + 5) c h);
+  --color-bg-dark: lch(from var(--color-bg-base) calc(l - 15) c h);
+}
+.bg-theme--blue {
+  --color-bg-base: var(--color-theme-blue-400);
+  --color-bg-light: lch(from var(--color-bg-base) calc(l + 5) c h);
+  --color-bg-dark: lch(from var(--color-bg-base) calc(l - 5) c h);
+}
+
 .bg-theme-striped {
-  background-color: var(--color-bg-theme);
+  background-color: var(--color-bg-base);
   background: repeating-linear-gradient(
     -45deg,
-    var(--color-bg-theme-900) 0px,
-    var(--color-bg-theme-900) 12px,
-    var(--color-bg-theme) 12px,
-    var(--color-bg-theme) 36px
+    var(--color-bg-light) 0px,
+    var(--color-bg-light) 12px,
+    var(--color-bg-base) 12px,
+    var(--color-bg-base) 36px
   );
 }
 
 .bg-theme-polka-dots {
-  background-color: var(--color-bg-theme);
+  background-color: var(--color-bg-base);
   background-image:
-    radial-gradient(var(--color-bg-theme-100) 3px, transparent 3px),
-    radial-gradient(var(--color-bg-theme-100) 3px, var(--color-bg-theme) 3px);
+    radial-gradient(var(--color-bg-light) 3px, transparent 3px),
+    radial-gradient(var(--color-bg-light) 3px, var(--color-bg-base) 3px);
   background-size: 20px 20px;
   background-position:
     0 0,
     10px 10px;
 }
 
-.bg-theme-polka-pins {
-  background-color: var(--color-bg-theme);
-  background-image: radial-gradient(
-    var(--color-bg-theme-100) 2px,
-    var(--color-bg-theme) 2px
-  );
-  background-size: 20px 20px;
-}
-
-.bg-theme-pattern {
-  background-color: var(--color-bg-theme);
-  background-image:
-    radial-gradient(
-      var(--color-bg-theme-100) 17%,
-      var(--color-bg-theme) 18% 35%,
-      transparent 36.5%
-    ),
-    radial-gradient(
-      var(--color-bg-theme) 34%,
-      var(--color-bg-theme-100) 36% 68%,
-      transparent 70%
-    ),
-    repeating-linear-gradient(
-      45deg,
-      var(--color-bg-theme-100) -12.5% 12.5%,
-      var(--color-bg-theme) 0 37.5%
-    );
-  background-position:
-    -20px -20px,
-    20px 20px,
-    0 0,
-    0 0;
-  background-size:
-    80px 80px,
-    80px 80px,
-    40px 40px,
-    80px 80px;
-}
-
 .bg-theme-graph-dashed {
-  background-color: var(--color-bg-theme);
+  background-color: var(--color-bg-base);
   background-image:
-    radial-gradient(circle, var(--color-bg-theme-900) 0.8px, transparent 0.8px),
-    radial-gradient(circle, var(--color-bg-theme-900) 0.8px, transparent 0.8px);
+    radial-gradient(circle, var(--color-bg-dark) 0.8px, transparent 0.8px),
+    radial-gradient(circle, var(--color-bg-dark) 0.8px, transparent 0.8px);
   background-size:
     10px 80px,
     80px 10px;
@@ -140,55 +199,48 @@
 
 /** for auto-generated HTML (mdx) */
 .prose {
-  font-size: 1rem;
-  line-height: 1.75;
+  @apply text-base leading-relaxed;
+
   h1 {
     font-family: var(--font-young-serif);
-    @apply text-3xl md:text-5xl;
-    margin-top: 0;
-    margin-bottom: 1em;
-    color: var(--color-theme-fungreen);
+    @apply text-4xl md:text-6xl mb-3 mt-0 text-theme-seagrass-600;
+  }
+  .strapline {
+    @apply md:text-lg mt-0 text-theme-blush-800 mb-8;
   }
 
   h2 {
-    @apply text-2xl font-bold;
-    margin-top: 2em;
-    margin-bottom: 1em;
+    @apply text-2xl font-bold mt-8 mb-4 text-theme-seagrass-600;
   }
 
   h3 {
-    @apply text-xl font-semibold;
-    margin-top: 1.6em;
-    margin-bottom: 0.6em;
+    @apply text-xl font-semibold mt-6 mb-2.5;
   }
 
   p {
-    margin-top: 1.25em;
-    margin-bottom: 1.25em;
+    @apply my-5;
+  }
+
+  blockquote {
+    @apply italic border-l-2 border-l-theme-blue-400 px-3 mb-4;
+    cite {
+      @apply mt-2 block font-bold;
+    }
   }
 
   ul {
-    list-style-type: disc;
-    margin-top: 1.25em;
-    margin-bottom: 1.25em;
+    @apply list-disc my-5;
     padding-inline-start: 1.625em;
     li::marker {
-      color: var(--color-theme-fungreen);
+      @apply text-theme-seagrass-600;
     }
     li {
+      @apply my-2;
       padding-inline-start: 0.375em;
-      margin-top: 0.5em;
-      margin-bottom: 0.5em;
     }
   }
   code {
-    font-weight: 600;
-    font-size: 0.875em;
-  }
-
-  code::before,
-  code::after {
-    content: '`';
+    @apply font-bold text-sm text-theme-seagrass-700;
   }
 
   /* img,
@@ -198,16 +250,12 @@
   } */
 
   figure {
-    margin-top: 2em;
-    margin-bottom: 2em;
+    @apply my-8;
     > * {
-      margin-top: 0;
-      margin-bottom: 0;
+      @apply my-0;
     }
     figcaption {
-      font-size: 0.875em;
-      line-height: 1.4285714;
-      margin-top: 0.8571429em;
+      @apply font-semibold text-sm text-theme-beige-700 leading-normal mt-3.5;
     }
   }
 }

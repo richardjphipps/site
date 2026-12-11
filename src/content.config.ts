@@ -10,8 +10,11 @@ export const collections = {
       pattern: '**/*.{md,mdx}',
     }),
     schema: z.object({
+      metaTitle: z.string(),
+      metaDescription: z.string(),
       title: z.string(),
       description: z.string(),
+      isPublished: z.boolean().default(false),
       priority: z.int().default(9999),
       keywords: z.array(z.string()),
     }),

@@ -1,8 +1,8 @@
 ---
 import SiteNav from '../components/SiteNav.astro';
-import { ButtonToggleColorScheme } from './ButtonToggleColorScheme.tsx';
-import IconMoon from '../assets/icons/mdi--moon-waxing-crescent.svg';
-import IconSun from '../assets/icons/mdi--white-balance-sunny.svg';
+import IconMenu from '../assets/icons/mdi--menu.svg';
+import IconClose from '../assets/icons/mdi--close.svg';
+
 type Props = {
   positionFixed?: boolean;
 };
@@ -15,14 +15,48 @@ const { positionFixed } = Astro.props;
     positionFixed ? 'fixed' : 'sticky',
     'w-full',
     'flex',
-    'justify-center',
-    'mb-4',
-    'pt-4',
+    'justify-end',
+    'md:justify-center',
+    'py-4',
     'top-0',
     'left-0',
   ]}
 >
-  <div class="flex gap-5 justify-between items-center px-4 py-3 text-theme-brown rounded-4xl backdrop-blur-md bg-white/80 border-white border">
+  <!-- mobile -->
+  <button
+    class="md:hidden relative right-4 p-2 text-theme-beige-950 rounded-full backdrop-blur-md bg-white/80 border-white border"
+    command="show-modal"
+    commandfor="mobile-menu"
+    aria-label="Open mobile menu dialog"
+  >
+    <IconMenu aria-hidden="true" width={32} height={32} />
+  </button>
+
+  <dialog
+    id="mobile-menu"
+    class="md:hidden top-0 left-0 h-lvh max-h-lvh w-lvw max-w-lvw bg-theme-beige-950 text-theme-beige-50 text-3xl"
+  >
+    <button
+      class="block ml-auto m-4 p-2 text-theme-beige-950 rounded-full backdrop-blur-md bg-white border-white border"
+      commandfor="mobile-menu"
+      command="close"
+      aria-label="Close mobile menu dialog"
+    >
+      <IconClose width={32} height={32} aria-hidden />
+    </button>
+
+    <a
+      class="text-4xl px-4 mb-7 block font-young-serif"
+      href="/"
+      aria-label="Richard Phipps - link to homepage"
+    >
+      Richard Phipps
+    </a>
+    <SiteNav />
+  </dialog>
+
+  <!-- desktop -->
+  <div class="hidden md:flex gap-5 justify-between items-center px-5 py-3 text-theme-beige-950 rounded-4xl backdrop-blur-md bg-white/80 border-white border">
     <a
       class="font-young-serif"
       href="/"
@@ -31,10 +65,5 @@ const { positionFixed } = Astro.props;
       Richard Phipps
     </a>
     <SiteNav />
-
-    <ButtonToggleColorScheme client:only>
-      <IconMoon class="w-6 h-6" slot="iconMoon" />
-      <IconSun class="w-6 h-6" slot="iconSun" />
-    </ButtonToggleColorScheme>
   </div>
 </header>

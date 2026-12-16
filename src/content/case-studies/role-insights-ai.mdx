@@ -10,12 +10,16 @@ thumb: '../../assets/images/nthuse/marketing.png'
 skills: ['vue.js', 'Nuxt', 'Node.js', 'Design System', ]
 ---
 
+import SkillPillList from '../../components/SkillPillList.astro';
 
 <hgroup>
   # {frontmatter.title} 
   <p class="strapline">{frontmatter.description}</p>
 </hgroup>
 
+<p>
+  <SkillPillList skills={frontmatter.skills} />
+</p>
 
 <iframe className="mb-5" title="vimeo-player" src="https://player.vimeo.com/video/1089719384?h=b25ec5ad9f" width="640" height="360" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"  allowfullscreen></iframe>
 

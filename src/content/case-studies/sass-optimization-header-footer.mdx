@@ -1,12 +1,13 @@
 ---
 metaTitle: SaaS workflow optimisation - Headers and Footers | Richard Phipps
 metaDescription: Identifying and solving a bottleneck that takes days of work, reducing down to minutes
-metaKeywords: ['Storybook', 'SaaS', 'workflow optimization', 'madgex', 'Playwright','Visual Regression', 'Accessibility WCAG 2.2', 'Node.js', 'dotnet C#', 'CI/CD pipeline']
+metaKeywords: ['Architecture', 'Storybook', 'SaaS', 'workflow optimization', 'madgex', 'Playwright','Visual Regression', 'Accessibility WCAG 2.2', 'Node.js', 'dotnet C#', 'CI/CD pipeline']
 title: SaaS workflow optimisation - Headers and Footers
 description: Identifying and solving a bottleneck that takes days of work, reducing down to minutes
 isPublished: true
 priority: 1
 thumb: '../../assets/images/header-footer/header-examples.png'
+skills: ['Architecture', 'Storybook', 'Playwright','Visual Regression', 'Accessibility WCAG 2.2', 'Node.js', 'dotnet C#', 'CI/CD pipeline']
 ---
 
 import { Image } from 'astro:assets';
@@ -25,7 +26,7 @@ import SeventyMsRenderTime from '../../assets/images/header-footer/70ms-render-t
 </hgroup>
 
 <p>
-  <SkillPillList skills={['Storybook', 'Playwright','Visual Regression', 'Accessibility WCAG 2.2', 'Node.js', 'dotnet C#', 'CI/CD pipeline']} />
+  <SkillPillList skills={frontmatter.skills} />
 </p>
 
 <Image src={HeaderExamples} alt="3 different header designs, displaying the customisation ability of templated headers and footers" />
@@ -73,8 +74,8 @@ Unfortunately certain pages of the Job Board platform were tightly coupled to th
 - When I joined the team I quickly found the amount of time and effort burden on the Frontend Team to be unacceptable
 
 ### Goals
-- One unified Header Footer code, not only for all clients, but serving for both platform versions
-- No more hand-crafting, a templated schema-driven system
+- One unified Header Footer code, not only for all clients, but **serving for both platform versions**
+- No more hand-crafting, a **templated schema-driven system**
 - Remove as much burden of development and maintenance on the team as possible
 - Perfection is the enemy of good, if we can get even 30% of our 200+ clients using templated schema driven system I would be happy and it would set in motion a better way of working moving forward into the future
 

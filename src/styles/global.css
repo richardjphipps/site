@@ -4,6 +4,8 @@
   --default-font-family: var(--font-inter);
   --font-young-serif: var(--font-young-serif);
 
+  --aspect-retro: 4 / 3;
+
   --color-theme-beige-50: #fff7f0;
   --color-theme-beige-100: #f0e9e2;
   --color-theme-beige-200: #ded8d1;

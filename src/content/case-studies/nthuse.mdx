@@ -7,6 +7,7 @@ description: Building modern complex vue.js & nuxt SaaS apps and TypeScript micr
 isPublished: true
 priority: 2
 thumb: '../../assets/images/nthuse/marketing.png'
+skills: [ 'vue.js', 'Nuxt', 'pinia', 'TypeScript', 'Node.js', 'jest', 'hapi.js', 'tiptap', 'npm package publishing', 'AWS']
 ---
 
 import { Image } from 'astro:assets';
@@ -38,7 +39,7 @@ writingCoachBlue: #0095ff
 </hgroup>
 
 <p>
-  <SkillPillList skills={[ 'vue.js', 'Nuxt', 'pinia', 'TypeScript', 'Node.js', 'jest', 'hapi.js', 'tiptap', 'npm package publishing', 'AWS']} />
+  <SkillPillList skills={frontmatter.skills} />
 </p>
 
 <video controls muted autoplay loop width="1920" height="1080" loading="lazy" >

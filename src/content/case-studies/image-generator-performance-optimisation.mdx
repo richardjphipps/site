@@ -10,7 +10,13 @@ thumb: '../../assets/images/nthuse/marketing.png'
 skills: ['Node.js', 'react', 'satori', 'browserless']
 ---
 
+import SkillPillList from '../../components/SkillPillList.astro';
+
 <hgroup>
   # {frontmatter.title} 
   <p class="strapline">{frontmatter.description}</p>
 </hgroup>
+
+<p>
+  <SkillPillList skills={frontmatter.skills} />
+</p>

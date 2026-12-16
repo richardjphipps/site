@@ -24,6 +24,7 @@ export const collections = {
         isPublished: z.boolean().default(false),
         /** order in any lists */
         priority: z.int().default(9999),
+        skills: z.array(z.string()).optional(),
       }),
   }),
 };

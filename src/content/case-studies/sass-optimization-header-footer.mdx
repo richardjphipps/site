@@ -1,0 +1,166 @@
+---
+metaTitle: SaaS workflow optimisation - Headers and Footers | Richard Phipps
+metaDescription: Identifying and solving a bottleneck that takes days of work, reducing down to minutes
+metaKeywords: ['Storybook', 'SaaS', 'workflow optimization', 'madgex', 'Playwright','Visual Regression', 'Accessibility WCAG 2.2', 'Node.js', 'dotnet C#', 'CI/CD pipeline']
+title: SaaS workflow optimisation - Headers and Footers
+description: Identifying and solving a bottleneck that takes days of work, reducing down to minutes
+isPublished: true
+priority: 1
+thumb: '../../assets/images/header-footer/header-examples.png'
+---
+
+import { Image } from 'astro:assets';
+import SkillPillList from '../../components/SkillPillList.astro';
+import HeaderExamples from '../../assets/images/header-footer/header-examples.png';
+import ShadowDom from '../../assets/images/header-footer/shadow-dom.png';
+import StorybookExample from '../../assets/images/header-footer/storybook.png';
+import StorybookConfig from '../../assets/images/header-footer/storybook-config.png';
+import VisualRegression from '../../assets/images/header-footer/visual-regression.png';
+import TwentyMilRequests from '../../assets/images/header-footer/20-mil-requests.png';
+import SeventyMsRenderTime from '../../assets/images/header-footer/70ms-render-time.png';
+
+<hgroup>
+  # {frontmatter.title} 
+  <p class="strapline">{frontmatter.description}</p>
+</hgroup>
+
+<p>
+  <SkillPillList skills={['Storybook', 'Playwright','Visual Regression', 'Accessibility WCAG 2.2', 'Node.js', 'dotnet C#', 'CI/CD pipeline']} />
+</p>
+
+<Image src={HeaderExamples} alt="3 different header designs, displaying the customisation ability of templated headers and footers" />
+
+## Summary
+- Reduced time/effort from **3 days to ~20 minutes**, creating Headers and Footers for 200+ clients for SaaS platform.
+- Halved amount of project deployments, updates roll out to all clients at the same time
+- Support new and old version of the SaaS platform with the same solution, halving the workload again
+- Header Footer microservice serving **20 million hits a day** with **70ms render times**.
+- improved **accessibility**, unified code, **shadow DOM encapsulation** for design consistency across platforms
+- Collaborative approach involving Sales, Custom Support, Design, Backend and Frontend teams.
+- Different **documentation for multiple stakeholders**: clients, Customer Support, Frontend developer and Design.
+- Removing busywork so my team could develop and grow with more challenging tasks
+
+## My Role
+After several years of developing new products and microservices for Madgex such as [nthuse](/case-studies/nthuse) and [Role Insights AI](/case-studies/role-insights-ai), I joined the Job Board platform Core Frontend Team.
+
+## Background and requirements
+Madgex, a successful white-label Job Board SaaS platform and serves roughly 6.2m users across 200+ clients, had been migrating it's architecture from **monolith "Version 5"** of the main Job Board SaaS platform , to **"Version 6"** which were **multi-tenanted microservices**, this started around 2020 while I was developing new products and microservices on another team.
+
+> Old **"Version 5"** : primarily Windows dotnet 4.x C# monolith, where Backend Team owned the majority of the platform and Frontend Team owned the Views and assets.
+>
+> Header and Footer are bespoke and embedded into the monolith.
+
+> New **"Version 6"** : the standard microservices we are all familiar with today, Backend Team primary owned the data flow / database APIs, and Frontend Team owned a much larger part from Frontend, Backend-For-Frontend (Node.js hapi.js, graphql etc), various microservices and CI/CD of multi-tenanted client branding. 
+>
+> Headers and Footers HTML/CSS/JS cloned from legacy Version 5, still bespoke and served via a new `header-footer-podlet` **microfrontend island service**.
+
+This change was great news for the frontend, which meant it could be decoupled from the slow moving difficult to run/deploy monoliths. I'm sure this is a common occurrence for many long-lived SaaS companies.
+
+Unfortunately certain pages of the Job Board platform were tightly coupled to the Version 5 backend, and progress has been slower on the backend, and so **Version 6 pages existed alongside Version 5 for many years**.
+
+<figure>
+  <a href="/assets/header-footer/version5-vs-version6-before.drawio.svg" target="_blank"  className="block p-3 bg-white">
+    <img width="1474px" height="1432px" className="max-w-full" src="/assets/header-footer/version5-vs-version6-before.drawio.svg" alt="diagram - Version 5 vs Version 6 architecture around header footer rendering" />
+    <span class="sr-only">Open in a new window</span>
+  </a>
+  <figcaption>Diagram of Version 5 vs Version 6 architecture on how headers and footers are fragmented and duplicated. Click to view full size in a new window</figcaption>
+</figure>
+
+### Problems
+- Due to both version of the platform running concurrently for a long time, this meant that **2 duplicate versions of each client's Header and Footer had to be developed and maintained**, one embedded in each Version 5 monolith, and one rendered by Version 6 microservice `header-footer-podlet`.
+- Clients have been sold highly customisable Headers & Footers to augment the standardised SaaS offering for years, **an unscalable proposition**
+- Every client had their own custom Header and Footer - bespoke HTML, CSS and often JavaScript. **Repeated bugs, repeated accessibility issues, a pain to maintain** and a pain to keep in sync across Version 5 and Version 6 of the SaaS platform.
+- When I joined the team I quickly found the amount of time and effort burden on the Frontend Team to be unacceptable
+
+### Goals
+- One unified Header Footer code, not only for all clients, but serving for both platform versions
+- No more hand-crafting, a templated schema-driven system
+- Remove as much burden of development and maintenance on the team as possible
+- Perfection is the enemy of good, if we can get even 30% of our 200+ clients using templated schema driven system I would be happy and it would set in motion a better way of working moving forward into the future
+
+<figure>
+  <a href="/assets/header-footer/version5-vs-version6-after.drawio.svg" target="_blank"  className="block p-3 bg-white">
+    <img width="1474px" height="1432px" className="max-w-full" src="/assets/header-footer/version5-vs-version6-after.drawio.svg" alt="diagram - Version 5 vs Version 6 architecture around header footer rendering" />
+    <span class="sr-only">Open in a new window</span>
+  </a>
+  <figcaption>Diagram of goal Version 5 vs Version 6 architecture on how headers and footers are used for both versions of the platform, and are only schema configs. Click to view full size in a new window</figcaption>
+</figure>
+
+Essentially, as the architecture migration was taking so long, we make Version 5 a consumer of the Header Footer microservice, and at the same time we replace hand-coded for schema JSON configs.
+
+## Proof of Concept
+Before involving more resources I needed to make sure the idea would work involving 2 technical aspects:
+- Old Version 5 platform could consume the new Header Footer microfrontend service
+- We could actually replace our bespoke designs for templating with a certain amount of customisation options
+
+Version 6 of the platform was of course already consuming the `header-footer-podlet` microfrontend service.
+
+### Version 5 consuming Header Footer microservice
+
+The dotnet c# developers were low on resources, so I took it upon myself to implement fetching a render of the Header and Footer from the microservice, although dotnet C# was not my primary environment and language, I could get something reasonable put together and have it reviewed by the Version 5 Backend Team.
+
+Luckily Version 5 already knew about the concept of multi-tenanted data and knew its own tenant ID, so this was not a huge hurdle. I added a client-level config to the Version 5 platform which can turn on and off fetching the Header and Footer from the microservice, so roll out can be carefully done, by default Version 5 would render its own Header and Footer.
+
+The Version 5 page layout was updated to support both its own native Header and Footer Views, and also the pre-rendered HTML from the microservice.
+
+### Design Team support made templating possible
+I approached the Design Team with the concept of conforming the Header and Footer designs into a more SaaS-like standardised template. They kindly analysed all 200+ existing clients and identified the differences and similarities between them.
+
+It became apparent that **80% of clients could conform to 3 different Header layouts and 2 different Footer layouts**, plus some variable options. The last 20% of client had such different designs that could not be captured, but this was absolutely still worth the effort and will only become better over time. We would call these layouts "**Themes**".
+
+
+## Implementing Theme templating
+
+The Header Footer microservice rendered using nunjucks files, up until now it was consuming these files for each tenant client from an S3 store. The hand-crafted files are what we want to replace with standardised Theme templating.
+
+The new Theme templating live directly in the Header Footer microservice, so each tenant client only needs to supply a config.
+
+### Shadow DOM
+<Image src={ShadowDom} alt="Shadow DOM wrapping and protecting the HTML and CSS for Header and Footer from the global page CSS" />
+
+When rendering the Header and Footer on the Version 5 page, it become apparent that there were CSS conflicts that did not occur on the Version 6 page, due to completely different CSS existing on each platform.
+
+To solve this, I wrapped the Header and Footer output in a [declarative shadow root using `shadowrootmode=true`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/template#shadowrootmode), thus protecting the Header and Footer's design from the global CSS in the page. They render identically and predictably no matter what environment they are in.
+
+The Madgex Design System Web Components were updated to be compatible with both Light and Shadow DOM.
+
+
+### Storybook
+<Image src={StorybookExample} alt="Storybook as a Theme template development environment" />
+
+To ease development I installed **Storybook** onto the Header Footer microservice, this not only allowed us to re-create existing client's designs, but also provided a **source-of-truth documentation** and gave anyone in the company the ability to create a Header or Footer.
+
+Storybook is not normally used this way but was a great fit. Due to the rendering being done server-side, I created a simple `ServerRenderer.tsx` React component to fetch a server render using the Storybook controls values and insert the response into the preview.
+
+### Storybook as a config generator
+Adding a simple Storybook plugin to export the controls values as JSON meant that we could enable anyone at Madgex (e.g. Design Team member) to create a Header or Footer, and even share the designs with others.
+<Image src={StorybookConfig} alt="Storybook exporting config for customised Theme template" />
+
+
+
+## Accessibility
+Madgex has regular accessibility audits to ensure we are meeting our WCAG 2.2 AA standards, and we are required by law to comply with the [European Accessibility Act](https://en.wikipedia.org/wiki/European_Accessibility_Act).
+
+Now that Header and Footers templates were in a single location, we could easily roll out accessibility fixes to all clients, leaving no one behind. 
+
+Thanks to Storybook and playwright we could also generate automated accessibility tests, visual regression and end-2-end testing.
+<Image src={VisualRegression} alt="List of visual regression images" />
+
+
+## Outcome
+I'm very proud of this change, it had a compounding efficiency effect on our Team and the way we do things, suddenly the busywork was gone and the Frontend Team could focus on more exciting and challenging tasks, thus also allowing people to develop and grow.
+
+Progress on migrating to templating was fast, and although not complete, the Header Footer microservice is **handling 20 million requests a day**, mostly** under 70 milliseconds**. Observability via DataDog.
+
+<Image src={TwentyMilRequests} alt="Header Footer microservice handling 20 million requests a day and climbing" />
+
+<Image src={SeventyMsRenderTime} alt="Header Footer microservice rendering within 70ms" />
+
+Of course this is running on AWS load balancing with autoscaling, but replacing 200+ huge monolithic services. 
+
+### Learnings
+I learned that when involving so many stakeholders, it requires a commitment to apply constant forward momentum to ensure the project progresses and everyone is kept up to date and gets to have input. Sometimes it takes a few passes explaining your ideas for your stakeholders to understand, and a good idea to one stakeholder might seem like flipping another stakeholders world upside-down.
+
+I was surprised how this change affected Sales, as it did not occur to me that as the process had become so efficient Sales could offer this as a free service rather than charging. I had simply wanted to reduce the unnecessary workload on my team but it became a vertical slice running all the way to Sales and project management, and changing the way we offer our products
+
+

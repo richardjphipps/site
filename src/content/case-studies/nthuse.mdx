@@ -1,15 +1,16 @@
 ---
 metaTitle: nthuse - a modern complex vue.js/Nuxt SPA/SSR product | Richard Phipps
 metaDescription: modern complex TypeScript vue.js & nuxt SaaS products
+metaKeywords: ['nthuse', 'employer branding', 'job adverts', 'madgex', 'SaaS', 'vue', vue.js', 'nuxt', 'node', 'Node.js', 'hapi.js']
 title: nthuse
 description: Building modern complex vue.js & nuxt SaaS apps and TypeScript microservices under the "nthuse" project, for a 20 year Job Board industry veteran Madgex.
 isPublished: true
 priority: 2
-keywords: ['nthuse', 'employer branding', 'job adverts', 'madgex', 'SaaS', 'vue', vue.js', 'nuxt', 'node', 'Node.js', 'hapi.js']
-skills: ['TypeScript', 'vue.js', 'Nuxt', 'vuex', 'pinia', 'Node.js', 'jest', 'hapi.js', 'sass', 'tiptap', 'npm package publishing', 'Docker', 'AWS', 'CI/CD']
+thumb: '../../assets/images/nthuse/marketing.png'
 ---
 
 import { Image } from 'astro:assets';
+import SkillPillList from '../../components/SkillPillList.astro';
 import nthuseAppMermaid from '../../assets/images/nthuse/nthuse-app-mermaid.png';
 import nthuseArchitecture from '../../assets/images/nthuse/nthuse-architecture-simplified.png';
 import brandWizard from '../../assets/images/nthuse/brand-wizard.png';
@@ -22,7 +23,6 @@ import distribution from '../../assets/images/nthuse/distribution.png';
 import userRoles from '../../assets/images/nthuse/user-roles.png';
 import brandFonts from '../../assets/images/nthuse/brand-fonts.png';
 import jobLister from '../../assets/images/nthuse/job-lister.png';
-
 
 {/* nthuseColors: {
 purple:#8b3fe0,
@@ -37,28 +37,32 @@ writingCoachBlue: #0095ff
   <p class="strapline">{frontmatter.description}</p>
 </hgroup>
 
+<p>
+  <SkillPillList skills={[ 'vue.js', 'Nuxt', 'pinia', 'TypeScript', 'Node.js', 'jest', 'hapi.js', 'tiptap', 'npm package publishing', 'AWS']} />
+</p>
+
 <video controls muted autoplay loop width="1920" height="1080" loading="lazy" >
   <source src="/assets/nthuse/nthuse-intro.mp4" type="video/mp4" />
 </video>
 
 ## Summary
-- I helped develop `vue.js` and `nuxt` apps and `TypeScript` microservices from ideation to production that powered the nthuse project, and are still in use at Madgex today.
-- complex SPA apps with gated content & access/authorisation via user roles and pricing tiers. Multi-tenanted administration, deployment and integration.
-- API microservices built with `TypeScript` `Node.js` & `hapi.js`
-- nthuse components `Design System` - a consistent CMS UI across nthuse branding, partners and admin apps.
-- schema-driven Shopify/Squarespace-like editor 'Page Builder'
-- nuxt SSR/SSG rendered output for fast `less than 150ms render times`
-- `jest` unit tests throughout, `cypress` end-2-end testing
-- hotjar `A/B testing` and live user testing feedback for product improvement cycle 
-- codebase `documentation` generated via jsdoc-style code comments, planning and architectural documentation in Atlassian Confluence, and support scenario documentation for support staff
-- branding content library - parsing branding content from user's websites using `Node.js` microservices & Browserless
-- CI/CD with `Docker`/`AWS`/`Octopus`/`Jenkins`
+- I helped develop **vue.js** and **nuxt** apps and **TypeScript** microservices from ideation to production that powered the nthuse project, and are still in use at Madgex today.
+- complex SPA apps with gated content & access/**authorisation via user roles** and pricing tiers. Multi-tenanted administration, deployment and integration.
+- API microservices built with **TypeScript** **Node.js** & **hapi.js**.
+- nthuse components **Design System** - a consistent CMS UI across nthuse branding, partners and admin apps.
+- schema-driven Shopify/Squarespace-like editor 'Page Builder'.
+- nuxt SSR/SSG rendered output for fast **less than 150ms render times**.
+- **jest** unit tests throughout, **cypress** end-2-end testing.
+- hotjar **A/B testing** and live user testing feedback for product improvement cycle .
+- codebase **documentation** generated via jsdoc-style code comments, planning and architectural documentation in Atlassian Confluence, and support scenario documentation for support staff.
+- branding content library - parsing branding content from user's websites using **Node.js** microservices & Browserless.
+- CI/CD with **Docker**/**AWS**/**Octopus**/**Jenkins**.
 
 
 ## My role
 I had just joined Madgex as a frontend developer for new products and services. 
 
-For this project I worked with Madgex's lead frontend developer in a highly collaborative cross-functional team with 2 UX/Design, 2 Backend developers and Marketing, the team was headed by Madgex company Directors Glenn Jones and Dan Meadows.
+For this project I worked with Madgex's lead frontend developer in a highly collaborative cross-functional team with 2 UX/Design, 2 Backend developers and Marketing, the team was headed by Madgex company Directors [Glenn Jones](https://www.linkedin.com/in/glennjones/) and Dan Meadows.
 
 I was fortunate enough to be involved from the beginning, from ideation, cyclical agile development responding to real user testing, and integration with the core Madgex platform.
 
@@ -66,11 +70,10 @@ I was fortunate enough to be involved from the beginning, from ideation, cyclica
 
 ## Background context & the requirements
 
-<div className="flex gap-2 md:gap-4 items-center">
+<div className="flex gap-6 max-w-2xl mx-auto">
   <div className="p-2 bg-gray-900 flex-1">
     <Image className="w-full" src={madgexLogo} alt="madgex logo" />
   </div>
-  <span className="text-4xl md:text-7xl">&</span>
   <div className="p-2 bg-white flex-1">
     <img width="1158" height="323" className="w-full" src="/assets/nthuse/logo.svg" alt="diagram - Page Builder theme is a package, consumed by both Page Builder API nuxt SSR service and nthuse app" />
   </div>
@@ -179,7 +182,7 @@ This is both time consuming and employers often have a lack of access to brand a
 
 <Image className="mx-auto" src={brandWizard} alt="nthuse brand wizard importing employers brand assets" />
 
-To automated this process we asked the user for a URL of a web page (such as their companies homepage) to obtain their branding from, and scraped this page using `Browserless` (node + headless Chrome) as a browser is of course ideally suited to reading a website's content and media.
+To automated this process we asked the user for a URL of a web page (such as their companies homepage) to obtain their branding from, and scraped this page using **Browserless** (node + headless Chrome) as a browser is of course ideally suited to reading a website's content and media.
 The content was cached as running a whole browser and fetching content can take some time, rather than Redis, the content was stored in AWS S3 as it contained media data.
 This was only the first stage, next came parsing and understanding using parser APIs.
 
@@ -188,7 +191,7 @@ The parser code was converted into mono-repo containing packages (for reuse else
 
 
 ### Colours
-To accurately obtain useful colours from the user's website, a `postCSS` AST was walked to collect colours. 
+To accurately obtain useful colours from the user's website, a **postCSS** AST was walked to collect colours. 
 Pixels of a screenshot of the user's website were also analysed to collect unique genuinely visible colours.
 Using colours from the CSS, the real useful visible colours can be filtered to create a subset of colours that should describe an employers brand.
 
@@ -199,7 +202,7 @@ Instead, font file-types are detected with [magic bytes](https://en.wikipedia.or
 <Image className="mx-auto" src={brandFonts} alt="nthuse brand fonts list" />
 
 ### Other assets
-Logos and social images/data can be determined by their link `href`, and if an images dimensions are large enough it is worthwhile adding to the brand library.
+Logos and social images/data can be determined by their link href, and if an images dimensions are large enough it is worthwhile adding to the brand library.
 
 
 ## Designing your job posting with the "Page Builder"
@@ -255,7 +258,7 @@ A potential solution that we did not get around to could be to combine the theme
 
 > Our Writing Coach is powered by millions of real-life job adverts from multiple sectors and industries across the globe. We use natural language processing to understand how language is used in job advertising and turn this into intelligent, reliable rules that help you write better job ads.
 
-The editing of the job description used a vue.js wrapper around `tiptap/prosemirror`, this not only allowed rich text editing but also custom marking of words, normally these would be spelling mistakes squiggles, but nthuse also had a machine learning natural language API to determine inclusivity, clarity and structure. The API would ingest the text, and return character numbers to begin and end the marking of a word so squiggles could appear below the words.
+The editing of the job description used a vue.js wrapper around **tiptap/prosemirror**, this not only allowed rich text editing but also custom marking of words, normally these would be spelling mistakes squiggles, but nthuse also had a machine learning natural language API to determine inclusivity, clarity and structure. The API would ingest the text, and return character numbers to begin and end the marking of a word so squiggles could appear below the words.
 
 Navigation is intercepted when job or theme edits are dirty. Before preview, the job is fully validated; validation errors can take the employer back to the relevant editor.
 
@@ -268,7 +271,7 @@ I'm very proud of building a large suite of applications and microservices that 
 
 - The Job advert Page Builder code evolved into many self-service Site Builder applications in the Madgex Job Board CMS, enabling Madgex clients to design their own pages and re-sell to their users without compromising on accessibility or complexity.
 - The Writing Coach became a drop-in vue.js Web Component as a standalone product.
-- The Social posts image generation powers the Job Board's job `og:image`, branded to the client.
+- The Social posts image generation powers the Job Board's job **og:image**, branded to the client.
 
 ### A few quotes
 > "The nthuse ad has generated over ten times as many applications as a standard job ad"

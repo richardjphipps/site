@@ -3,18 +3,19 @@ import type { SvgComponent } from 'astro/types';
 import { isCurrentPage } from '../utils/is-current-page.js';
 import IconLinkedin from '../assets/icons/mdi--linkedin.svg';
 import IconEmail from '../assets/icons/mdi--email.svg';
+import { URI_EMAIL, URL_LINKEDIN } from '../constants';
 
 export const navLinks: { label: string; href: string; Icon?: SvgComponent }[] =
   [
     { label: 'Case Studies', href: '/#case-studies' },
     {
       label: 'Linkedin',
-      href: 'https://www.linkedin.com/in/richard-j-phipps/',
+      href: URL_LINKEDIN,
       Icon: IconLinkedin,
     },
     {
       label: 'Contact',
-      href: 'mailto:me@richardjphipps.co.uk',
+      href: URI_EMAIL,
       Icon: IconEmail,
     },
   ];

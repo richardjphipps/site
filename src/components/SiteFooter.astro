@@ -1,7 +1,48 @@
 ---
+import { URI_EMAIL, URL_GITHUB, URL_LINKEDIN } from '../constants';
 import SiteWrapper from './SiteWrapper.astro';
+
+const links: {
+  href: string;
+  ariaLabel: string;
+  label: string;
+  iconName: string;
+}[] = [
+  {
+    href: URL_LINKEDIN,
+    ariaLabel: 'Link to my Linkedin profile',
+    label: 'Linkedin',
+    iconName: 'grommet-icons:linkedin',
+  },
+  {
+    href: URI_EMAIL,
+    ariaLabel: 'Contact me',
+    label: 'Contact me',
+    iconName: 'grommet-icons:mail',
+  },
+  {
+    href: URL_GITHUB,
+    ariaLabel: 'Link to my GitHub profile',
+    label: 'GitHub',
+    iconName: 'grommet-icons:github',
+  },
+];
 ---
 
-<footer class="bg-theme-beige-950 text-white py-32">
-  <SiteWrapper>footer</SiteWrapper>
+<footer class="bg-theme-beige-950 text-theme-beige-50 py-32">
+  <SiteWrapper>
+    <ul class="flex justify-center flex-wrap gap-3 text-lg">
+      {links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            aria-label={link.ariaLabel}
+            class="px-3 py-1 flex items-center gap-2 border border-current/50"
+          >
+            {/* <Icon :name="link.iconName" mode="svg" /> */} {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </SiteWrapper>
 </footer>

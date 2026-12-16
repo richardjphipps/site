@@ -29,7 +29,7 @@ const readingTimeMins = Math.ceil(readingTime(entry.body!).minutes);
     slot="head"
     title={entry.data.metaTitle}
     description={entry.data.metaDescription}
-    keywords={entry.data.keywords.join(',')}
+    keywords={entry.data.metaKeywords.join(',')}
   />
   <article>
     <SiteWrapper>

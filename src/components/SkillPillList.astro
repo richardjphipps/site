@@ -1,0 +1,18 @@
+---
+type Props = {
+  skills: string[];
+};
+
+const { skills } = Astro.props;
+---
+
+<ul
+  class="ignore-prose flex flex-wrap gap-2 list-none"
+  aria-label="List of related skills"
+>
+  {skills.map((skill) => (
+    <li class="px-2 py-1 bg-theme-seagrass-300 text-theme-seagrass-950 rounded-xl list-none">
+      {skill}
+    </li>
+  ))}
+</ul>

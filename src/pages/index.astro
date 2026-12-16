@@ -1,31 +1,44 @@
 ---
 import { getCollection } from 'astro:content';
-import SharableLinks from '../components/SharableLinks.astro';
 import SiteHead from '../components/SiteHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import MainLayout from '../layouts/main-layout.astro';
 import SiteWrapper from '../components/SiteWrapper.astro';
+import { Image } from 'astro:assets';
+import { URL_LINKEDIN } from '../constants';
 
 const { site } = Astro;
 
-const caseStudies = await getCollection('caseStudies');
+const caseStudies = (await getCollection('caseStudies'))
+  .filter((entry) => entry.data.isPublished)
+  .sort((entryA, entryB) => entryA.data.priority - entryB.data.priority);
+
+const JSONLD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Richard Phipps',
+  jobTitle: 'Senior Fullstack Engineer',
+  url: site,
+  image: '',
+  description: '',
+  sameAs: [URL_LINKEDIN],
+});
+
+const links: {
+  href: string;
+  label: string;
+  iconName?: string;
+}[] = [
+  {
+    href: '/#case-studies',
+    label: 'See my work',
+  },
+];
 ---
 
 <MainLayout>
   <SiteHead slot="head">
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Person',
-        name: 'Richard Phipps',
-        jobTitle: 'Senior Fullstack Engineer',
-        url: site,
-        image: '',
-        description: '',
-        sameAs: ['https://www.linkedin.com/in/richard-j-phipps'],
-      })}
-    />
+    <script type="application/ld+json" set:html={JSONLD} />
   </SiteHead>
 
   <SiteHeader slot="header" positionFixed={true} />
@@ -41,30 +54,44 @@ const caseStudies = await getCollection('caseStudies');
           Senior Fullstack Engineer
         </span>
       </h1>
-      <SharableLinks />
+      <ul class="flex justify-center flex-wrap gap-3">
+        {links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="px-3 py-2 flex items-center gap-2 border border-current"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </SiteWrapper>
   </section>
 
   <section class="mb-5">
     <SiteWrapper>
       <h2
-        class="my-12 font-young-serif text-3xl md:text-5xl text-theme-seagrass-600"
+        class="my-12 font-young-serif text-3xl md:text-5xl text-theme-seagrass-600 scroll-mt-20"
         id="case-studies"
       >
         Case Studies
       </h2>
-      <div class="grid grid-cols-2 gap-4">
-        {caseStudies
-          .filter((entry) => entry.data.isPublished)
-          .map((entry) => (
-            <a
-              class="p-3 text-theme-beige-950 bg-theme-beige-100 border rounded-xl border-theme-beige-200"
-              href={`/case-studies/${entry.id}`}
-            >
-              <h3 class="font-bold text-lg mb-3">{entry.data.title}</h3>
-              <p>{entry.data.description}</p>
-            </a>
-          ))}
+      <div class="grid md:grid-cols-2 gap-4">
+        {caseStudies.map((entry) => (
+          <a
+            class="p-3 flex flex-col gap-3 text-theme-beige-950 bg-theme-beige-50 border rounded-xl border-theme-beige-200 hover:-translate-1 hover:shadow-lg transition-[shadow,translate] will-change-[transform,shadow]"
+            href={`/case-studies/${entry.id}`}
+          >
+            <h3 class="font-bold text-lg">{entry.data.title}</h3>
+            {entry.data.thumb ? (
+              <Image width="800" alt="" src={entry.data.thumb} />
+            ) : (
+              ''
+            )}
+            <p>{entry.data.description}</p>
+          </a>
+        ))}
       </div>
     </SiteWrapper>
   </section>

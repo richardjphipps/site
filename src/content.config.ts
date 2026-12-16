@@ -9,14 +9,21 @@ export const collections = {
       base: './src/content/case-studies',
       pattern: '**/*.{md,mdx}',
     }),
-    schema: z.object({
-      metaTitle: z.string(),
-      metaDescription: z.string(),
-      title: z.string(),
-      description: z.string(),
-      isPublished: z.boolean().default(false),
-      priority: z.int().default(9999),
-      keywords: z.array(z.string()),
-    }),
+    schema: ({ image }) =>
+      z.object({
+        metaTitle: z.string(),
+        metaDescription: z.string(),
+        metaKeywords: z.array(z.string()),
+        /** title to be rendered visually in page - not `<title>` */
+        title: z.string(),
+        /** description to be rendered visually in page - not `<meta>` */
+        description: z.string(),
+        /** Astro Image, just a relative URL in frontmatter e.g. `thumb: '../../assets/images/nthuse/marketing.png'` */
+        thumb: image(),
+        /** work-in-progress case studies default to false, so they don't appear in the site */
+        isPublished: z.boolean().default(false),
+        /** order in any lists */
+        priority: z.int().default(9999),
+      }),
   }),
 };

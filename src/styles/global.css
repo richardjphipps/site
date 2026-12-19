@@ -203,41 +203,42 @@
 .prose {
   @apply text-base leading-relaxed;
 
-  h1:not(.ignore-prose) {
+  h1:not(.not-prose) {
     font-family: var(--font-young-serif);
     @apply text-4xl md:text-6xl mb-3 mt-0 text-theme-seagrass-600;
   }
-  .strapline:not(.ignore-prose) {
+  .strapline:not(.not-prose) {
     @apply md:text-lg mt-0 text-theme-blush-800 mb-8;
   }
 
-  h2:not(.ignore-prose) {
+  h2:not(.not-prose) {
     @apply text-2xl font-bold mt-8 mb-4 text-theme-seagrass-600;
   }
 
-  h3:not(.ignore-prose) {
+  h3:not(.not-prose) {
     @apply text-xl font-semibold mt-6 mb-2.5;
   }
 
-  p:not(.ignore-prose) {
+  p:not(.not-prose) {
     @apply my-5;
   }
 
-  a:not(.ignore-prose) {
+  a:not(.not-prose) {
     @apply underline decoration-2 decoration-theme-seagrass-600;
     &:hover {
       @apply decoration-3;
     }
   }
 
-  blockquote:not(.ignore-prose) {
+  blockquote:not(.not-prose) {
     @apply italic border-l-2 border-l-theme-blue-400 px-3 mb-4;
     cite {
       @apply mt-2 block font-bold;
     }
   }
 
-  ul:not(.ignore-prose) {
+  ol:not(.not-prose),
+  ul:not(.not-prose) {
     @apply list-disc my-5;
     padding-inline-start: 1.625em;
     li::marker {
@@ -248,7 +249,11 @@
       padding-inline-start: 0.375em;
     }
   }
-  code:not(.ignore-prose) {
+  ol:not(.not-prose) {
+    @apply list-decimal;
+  }
+
+  code:not(.not-prose) {
     @apply font-bold text-sm text-theme-seagrass-700;
   }
 
@@ -258,7 +263,7 @@
     margin-bottom: 2em;
   } */
 
-  figure:not(.ignore-prose) {
+  figure:not(.not-prose) {
     @apply my-8;
     > * {
       @apply my-0;

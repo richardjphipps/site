@@ -1,9 +1,9 @@
 ---
 metaTitle: SaaS workflow optimisation - Headers and Footers | Richard Phipps
-metaDescription: Identifying and solving a bottleneck that takes days of work, reducing down to minutes
+metaDescription: Identifying and solving a repeated bottleneck that takes days of work, reducing down to minutes
 metaKeywords: ['Architecture', 'Storybook', 'SaaS', 'workflow optimization', 'madgex', 'Playwright','Visual Regression', 'Accessibility WCAG 2.2', 'Node.js', 'dotnet C#', 'CI/CD pipeline']
 title: SaaS workflow optimisation - Headers and Footers
-description: Identifying and solving a bottleneck that takes days of work, reducing down to minutes
+description: Identifying and solving a repeated bottleneck that takes days of work, reducing down to minutes
 isPublished: true
 priority: 1
 thumb: '../../assets/images/header-footer/header-examples.png'
@@ -15,10 +15,16 @@ import SkillPillList from '../../components/SkillPillList.astro';
 import HeaderExamples from '../../assets/images/header-footer/header-examples.png';
 import ShadowDom from '../../assets/images/header-footer/shadow-dom.png';
 import StorybookExample from '../../assets/images/header-footer/storybook.png';
+import StorybookFooter from '../../assets/images/header-footer/storybook-footer.png';
 import StorybookConfig from '../../assets/images/header-footer/storybook-config.png';
 import VisualRegression from '../../assets/images/header-footer/visual-regression.png';
 import TwentyMilRequests from '../../assets/images/header-footer/20-mil-requests.png';
 import SeventyMsRenderTime from '../../assets/images/header-footer/70ms-render-time.png';
+import ThemeLayoutLegend from '../../assets/images/header-footer/theme-layout-legend.png';
+import ThemeLayout1 from '../../assets/images/header-footer/theme-layout-1.png';
+import ThemeLayout2 from '../../assets/images/header-footer/theme-layout-2.png';
+import ThemeLayout3 from '../../assets/images/header-footer/theme-layout-3.png';
+import StorybookJSONPlugin from '../../assets/images/header-footer/json-editor.png';
 
 <hgroup>
   # {frontmatter.title} 
@@ -53,7 +59,7 @@ Madgex, a successful white-label Job Board SaaS platform and serves roughly 6.2m
 
 > New **"Version 6"** : the standard microservices we are all familiar with today, Backend Team primary owned the data flow / database APIs, and Frontend Team owned a much larger part from Frontend, Backend-For-Frontend (Node.js hapi.js, graphql etc), various microservices and CI/CD of multi-tenanted client branding. 
 >
-> Headers and Footers HTML/CSS/JS cloned from legacy Version 5, still bespoke and served via a new `header-footer-podlet` **microfrontend island service**.
+> Headers and Footers HTML/CSS/JS cloned from legacy Version 5, still bespoke and served via a new `Header Footer` microservice which was a **microfrontend island service**.
 
 This change was great news for the frontend, which meant it could be decoupled from the slow moving difficult to run/deploy monoliths. I'm sure this is a common occurrence for many long-lived SaaS companies.
 
@@ -68,16 +74,21 @@ Unfortunately certain pages of the Job Board platform were tightly coupled to th
 </figure>
 
 ### Problems
-- Due to both version of the platform running concurrently for a long time, this meant that **2 duplicate versions of each client's Header and Footer had to be developed and maintained**, one embedded in each Version 5 monolith, and one rendered by Version 6 microservice `header-footer-podlet`.
+- Due to both version of the platform running concurrently for a long time, this meant that **2 duplicate versions of each client's Header and Footer had to be developed and maintained**, one embedded in each Version 5 monolith, and one rendered by Version 6 `Header Footer` microservice.
 - Clients have been sold highly customisable Headers & Footers to augment the standardised SaaS offering for years, **an unscalable proposition**
 - Every client had their own custom Header and Footer - bespoke HTML, CSS and often JavaScript. **Repeated bugs, repeated accessibility issues, a pain to maintain** and a pain to keep in sync across Version 5 and Version 6 of the SaaS platform.
 - When I joined the team I quickly found the amount of time and effort burden on the Frontend Team to be unacceptable
 
 ### Goals
+Essentially, as the architecture migration for the backend was taking so long:
+
+1. we make Version 5 monoliths a consumer of the Header Footer microservice
+2. at the same time we replace hand-coded Headers and Footers with schema JSON configs
+
 - One unified Header Footer code, not only for all clients, but **serving for both platform versions**
-- No more hand-crafting, a **templated schema-driven system**
+- No more hand-crafting, a **templated schema config-driven system**
 - Remove as much burden of development and maintenance on the team as possible
-- Perfection is the enemy of good, if we can get even 30% of our 200+ clients using templated schema driven system I would be happy and it would set in motion a better way of working moving forward into the future
+- Perfection is the enemy of good, if we can get even 30% of our 200+ clients using templated schema config-driven system I would be happy and it would set in motion a better way of working moving forward into the future
 
 <figure>
   <a href="/assets/header-footer/version5-vs-version6-after.drawio.svg" target="_blank"  className="block p-3 bg-white">
@@ -87,14 +98,12 @@ Unfortunately certain pages of the Job Board platform were tightly coupled to th
   <figcaption>Diagram of goal Version 5 vs Version 6 architecture on how headers and footers are used for both versions of the platform, and are only schema configs. Click to view full size in a new window</figcaption>
 </figure>
 
-Essentially, as the architecture migration was taking so long, we make Version 5 a consumer of the Header Footer microservice, and at the same time we replace hand-coded for schema JSON configs.
-
 ## Proof of Concept
 Before involving more resources I needed to make sure the idea would work involving 2 technical aspects:
 - Old Version 5 platform could consume the new Header Footer microfrontend service
 - We could actually replace our bespoke designs for templating with a certain amount of customisation options
 
-Version 6 of the platform was of course already consuming the `header-footer-podlet` microfrontend service.
+Version 6 of the platform was of course already consuming the `Header Footer` microfrontend service.
 
 ### Version 5 consuming Header Footer microservice
 
@@ -109,12 +118,29 @@ I approached the Design Team with the concept of conforming the Header and Foote
 
 It became apparent that **80% of clients could conform to 3 different Header layouts and 2 different Footer layouts**, plus some variable options. The last 20% of client had such different designs that could not be captured, but this was absolutely still worth the effort and will only become better over time. We would call these layouts "**Themes**".
 
+<Image src={ThemeLayoutLegend} alt="Theme Layout 1 Legend: User Navigation / Top Bar, Primary Navigation, Checkout/Order Navigation, Logo" />
+<p>
+Vertically stacked rows
+<Image src={ThemeLayout1} alt="Theme Layout 1 shows user nav at the top, below user nav is the logo row, and below this the checkout row. Below the checkout row is finally the primary navigation." />
+</p>
+
+<p>
+Logo and user navigation aligned in one row
+<Image src={ThemeLayout2} alt="Theme Layout 2 shows user nav aligned in the same row as the logo, and below this the checkout row. Below the checkout row is finally the primary navigation." />
+</p>
+
+<p>
+Logo and primary navigation aligned in one row
+<Image src={ThemeLayout3} alt="Theme Layout 3 shows user nav at the top, below user nav is primary navigation aligned in the same row as the logo, and below this the checkout row. Below the checkout row is finally the primary navigation." />
+</p>
+
+It turns out our client's Headers and Footers were not wildly different, which was the primary concern of the Design Team. The last 20% of clients with very different designs could continue to exist and would simply cost the client for changes.
 
 ## Implementing Theme templating
 
 The Header Footer microservice rendered using nunjucks files, up until now it was consuming these files for each tenant client from an S3 store. The hand-crafted files are what we want to replace with standardised Theme templating.
 
-The new Theme templating live directly in the Header Footer microservice, so each tenant client only needs to supply a config.
+The new Theme templating live directly in the Header Footer microservice, so each tenant client only needs to supply a Theme config.
 
 ### Shadow DOM
 <Image src={ShadowDom} alt="Shadow DOM wrapping and protecting the HTML and CSS for Header and Footer from the global page CSS" />
@@ -133,11 +159,22 @@ To ease development I installed **Storybook** onto the Header Footer microservic
 
 Storybook is not normally used this way but was a great fit. Due to the rendering being done server-side, I created a simple `ServerRenderer.tsx` React component to fetch a server render using the Storybook controls values and insert the response into the preview.
 
+### Themes
+The Themes options (Storybook args) were developed with Design Team involvement, as these would need to feed back into Figma Variables so Frontend and Design were in sync.
+
+Creating existing client's designs as Stories was a great way of making sure we achieve the flexibility we need. The Theme options were the usual things such as colours, fonts, borders, button styles, and also some prescribed options for changing the look and feel using overarching simple options rather than many granular ones.
+
+<Image src={StorybookFooter} alt="Storybook footer theme example" />
+
+Something I learned from [nthuse](/case-studies/nthuse) when creating a Squarespace-like interface, its import not to overload the Themes with too many options or it will become brittle and difficult to maintain. I documented this as guidelines to Frontend and Design Teams for future development, its best to scale horizontally and create a new Theme than shove more options in.
+
 ### Storybook as a config generator
-Adding a simple Storybook plugin to export the controls values as JSON meant that we could enable anyone at Madgex (e.g. Design Team member) to create a Header or Footer, and even share the designs with others.
+Creating a simple Storybook plugin to export the controls values as JSON meant that we could enable anyone at Madgex (e.g. Design Team member) to create a Header or Footer, and even share the designs with others.
 <Image src={StorybookConfig} alt="Storybook exporting config for customised Theme template" />
 
-
+### Storybook JSON editing
+Another simple Storybook plugin was created to edit nested JSON, Unfortunately Storybook does not have a nice interface for this and this plugin helped non-technical colleagues create the navigation which can be nested.
+<Image src={StorybookJSONPlugin} alt="Storybook plugin tab for editing nested JSON for non-technical colleagues" />
 
 ## Accessibility
 Madgex has regular accessibility audits to ensure we are meeting our WCAG 2.2 AA standards, and we are required by law to comply with the [European Accessibility Act](https://en.wikipedia.org/wiki/European_Accessibility_Act).
@@ -148,10 +185,21 @@ Thanks to Storybook and playwright we could also generate automated accessibilit
 <Image src={VisualRegression} alt="List of visual regression images" />
 
 
-## Outcome
-I'm very proud of this change, it had a compounding efficiency effect on our Team and the way we do things, suddenly the busywork was gone and the Frontend Team could focus on more exciting and challenging tasks, thus also allowing people to develop and grow.
+## Documentation
+There are at least 4 different documentation targets: Clients (& Sales), Customer Support(Internal), Frontend developers and Designers.
 
-Progress on migrating to templating was fast, and although not complete, the Header Footer microservice is **handling 20 million requests a day**, mostly** under 70 milliseconds**. Observability via DataDog.
+All documentation's source of truth lives in this Storybook instance, right next to the Themes. It's important to keep things aligned and in sync and its the Frontend Teams responsibility to do so.
+
+- Storybook Stories: Frontend developers and Designers
+- Hand written Getting Started and FAQ/common issues: Frontend developers & internal use Customer Support. FAQ will evolve over time
+- Guides for Header and Footer Themes: Clients & Sales, Design Team
+   - Friendly non-technical overview of the options and capabilities, showcasing some live sites and in-page designs.
+   - Versioned / Updated date timestamped : this documentation can be passed around and will evolve over time. 
+
+## Outcome
+I'm very proud of this change, it had a compounding efficiency effect on our Team and the way we do things, suddenly **the busywork was gone and the Frontend Team could focus on more exciting and challenging tasks**, thus also **allowing people to develop and grow**.
+
+Progress on migrating to templating was fast, and although not complete the Header Footer microservice is **handling 20 million requests a day**, mostly **under 70 milliseconds**. Observability via DataDog.
 
 <Image src={TwentyMilRequests} alt="Header Footer microservice handling 20 million requests a day and climbing" />
 
@@ -164,4 +212,8 @@ I learned that when involving so many stakeholders, it requires a commitment to 
 
 I was surprised how this change affected Sales, as it did not occur to me that as the process had become so efficient Sales could offer this as a free service rather than charging. I had simply wanted to reduce the unnecessary workload on my team but it became a vertical slice running all the way to Sales and project management, and changing the way we offer our products
 
+### Possible improvements
 
+- Creation of a Figma plugin which exports a schema config, although a long running issue for many companies is where the source of truth lies for their Design Systems, this is usually the code/Storybook which Design syncs to in Figma.
+
+- automatic detection of Theme changes, for migrations of existing Theme configs.

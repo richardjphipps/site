@@ -27,34 +27,36 @@ const { positionFixed } = Astro.props;
   <button
     class="md:hidden relative right-4 p-2 text-theme-beige-950 rounded-full backdrop-blur-md bg-white/80 border-white border"
     command="show-modal"
-    commandfor="mobile-menu"
+    commandfor="mobileMenuDialog"
     aria-label="Open mobile menu dialog"
   >
     <IconMenu aria-hidden="true" width={32} height={32} />
   </button>
 
-  <dialog
-    id="mobile-menu"
-    class="md:hidden top-0 left-0 h-lvh max-h-lvh w-lvw max-w-lvw bg-theme-beige-950 text-theme-beige-50 text-3xl"
-  >
-    <button
-      class="block ml-auto m-4 p-2 text-theme-beige-950 rounded-full backdrop-blur-md bg-white border-white border"
-      commandfor="mobile-menu"
-      command="close"
-      aria-label="Close mobile menu dialog"
+  <dialog-close-on-click-anchor>
+    <dialog
+      id="mobileMenuDialog"
+      class="md:hidden top-0 left-0 h-lvh max-h-lvh w-lvw max-w-lvw bg-theme-beige-950 text-theme-beige-50 text-3xl"
     >
-      <IconClose width={32} height={32} aria-hidden />
-    </button>
+      <button
+        class="block ml-auto m-4 p-2 text-theme-beige-950 rounded-full backdrop-blur-md bg-white border-white border"
+        commandfor="mobileMenuDialog"
+        command="close"
+        aria-label="Close mobile menu dialog"
+      >
+        <IconClose width={32} height={32} aria-hidden />
+      </button>
 
-    <a
-      class="text-4xl px-4 mb-7 block font-young-serif"
-      href="/"
-      aria-label="Richard Phipps - link to homepage"
-    >
-      Richard Phipps
-    </a>
-    <SiteNav />
-  </dialog>
+      <a
+        class="text-4xl px-4 mb-7 block font-young-serif"
+        href="/"
+        aria-label="Richard Phipps - link to homepage"
+      >
+        Richard Phipps
+      </a>
+      <SiteNav />
+    </dialog>
+  </dialog-close-on-click-anchor>
 
   <!-- desktop -->
   <div class="hidden md:flex gap-5 justify-between items-center px-5 py-3 text-theme-beige-950 rounded-4xl backdrop-blur-md bg-white/80 border-white border">
@@ -68,3 +70,32 @@ const { positionFixed } = Astro.props;
     <SiteNav />
   </div>
 </header>
+
+<script>
+  class DialogCloseOnClickAnchor extends HTMLElement {
+    private abortController?: AbortController;
+
+    connectedCallback() {
+      this.abortController = new AbortController();
+      this.addEventListener(
+        'click',
+        (e: PointerEvent) => {
+          if (e.target instanceof HTMLAnchorElement) {
+            this.querySelector('dialog')?.close();
+          }
+        },
+        {
+          signal: this.abortController.signal,
+        },
+      );
+    }
+    disconnectedCallback() {
+      this.abortController?.abort();
+    }
+  }
+
+  customElements.define(
+    'dialog-close-on-click-anchor',
+    DialogCloseOnClickAnchor,
+  );
+</script>

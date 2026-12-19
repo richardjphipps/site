@@ -5,7 +5,7 @@ metaKeywords: ['nthuse', 'employer branding', 'job adverts', 'madgex', 'SaaS', '
 title: nthuse
 description: Building modern complex vue.js & nuxt SaaS apps and TypeScript microservices under the "nthuse" project, for a 20 year Job Board industry veteran Madgex.
 isPublished: true
-priority: 2
+priority: 3
 thumb: '../../assets/images/nthuse/marketing.png'
 skills: [ 'vue.js', 'Nuxt', 'pinia', 'TypeScript', 'Node.js', 'jest', 'hapi.js', 'tiptap', 'npm package publishing', 'AWS']
 ---
@@ -35,7 +35,7 @@ writingCoachBlue: #0095ff
 
 <hgroup>
   # {frontmatter.title} 
-  <p class="strapline">{frontmatter.description}</p>
+  <p className="strapline">{frontmatter.description}</p>
 </hgroup>
 
 <p>
@@ -61,9 +61,9 @@ writingCoachBlue: #0095ff
 
 
 ## My role
-I had just joined Madgex as a frontend developer for new products and services. 
+I had just joined Madgex as a Frontend developer for new products and services. 
 
-For this project I worked with Madgex's lead frontend developer in a highly collaborative cross-functional team with 2 UX/Design, 2 Backend developers and Marketing, the team was headed by Madgex company Directors [Glenn Jones](https://www.linkedin.com/in/glennjones/) and Dan Meadows.
+For this project I worked with Madgex's lead Frontend developer in a highly collaborative cross-functional team with 2 UX/Design, 2 Backend developers and Marketing, the team was headed by Madgex company Directors [Glenn Jones](https://www.linkedin.com/in/glennjones/) and Dan Meadows.
 
 I was fortunate enough to be involved from the beginning, from ideation, cyclical agile development responding to real user testing, and integration with the core Madgex platform.
 
@@ -98,7 +98,7 @@ The nthuse product was a way for employers to improve their job board advertisin
 <figure>
   <a href={nthuseArchitecture.src} target="_blank">
     <Image src={nthuseArchitecture} alt="simplified nthuse frontend microservices" />
-    <span class="sr-only">Open in a new window</span>
+    <span className="sr-only">Open in a new window</span>
   </a>
   <figcaption>This image shows a snapshot of the frontend microservices of nthuse.  Click to view full size in a new window</figcaption>
 </figure>
@@ -110,7 +110,7 @@ I will mainly focus on the "main app", the nthuse SPA.
 <figure>
   <a href={nthuseAppMermaid.src} target="_blank">
     <Image src={nthuseAppMermaid} alt="nthuse app architecture" />
-    <span class="sr-only">Open in a new window</span>
+    <span className="sr-only">Open in a new window</span>
   </a>
   <figcaption>This image shows a general overview of the routes and feature modules of the main nthuse vue.js SPA. Click to view full size in a new window</figcaption>
 </figure>
@@ -225,7 +225,7 @@ Less settings also means the user can't create an in-accessible ugly design.
 <figure>
   <a href="/assets/nthuse/nthuse-theme-package.svg" target="_blank"  className="block p-3 bg-white">
     <img width="772px" height="472px" className="max-w-full" src="/assets/nthuse/nthuse-theme-package.svg" alt="diagram - Page Builder theme is a package, consumed by both Page Builder API nuxt SSR service and nthuse app" />
-    <span class="sr-only">Open in a new window</span>
+    <span className="sr-only">Open in a new window</span>
   </a>
   <figcaption>Page Builder theme is a package, consumed by both Page Builder API nuxt SSR service and nthuse app. Click to view full size in a new window</figcaption>
 </figure>
@@ -247,7 +247,7 @@ A potential solution that we did not get around to could be to combine the theme
 <figure>
   <a href="/assets/nthuse/nthuse-theme-mono-api.svg" target="_blank" className="block p-3 bg-white">
     <img width="772px" height="472px" className="max-w-full" src="/assets/nthuse/nthuse-theme-mono-api.svg" alt="diagram - Page Builder API the source of truth for themes consumed by the nthuse app" />
-    <span class="sr-only">Open in a new window</span>
+    <span className="sr-only">Open in a new window</span>
   </a>
   <figcaption>Page Builder API the source of truth for themes consumed by the nthuse app</figcaption>
 </figure>

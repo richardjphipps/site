@@ -28,7 +28,7 @@ import StorybookJSONPlugin from '../../assets/images/header-footer/json-editor.p
 
 <hgroup>
   # {frontmatter.title} 
-  <p class="strapline">{frontmatter.description}</p>
+  <p className="strapline">{frontmatter.description}</p>
 </hgroup>
 
 <p>
@@ -57,7 +57,7 @@ Madgex, a successful white-label Job Board SaaS platform and serves roughly 6.2m
 >
 > Header and Footer are bespoke and embedded into the monolith.
 
-> New **"Version 6"** : the standard microservices we are all familiar with today, Backend Team primary owned the data flow / database APIs, and Frontend Team owned a much larger part from Frontend, Backend-For-Frontend (Node.js hapi.js, graphql etc), various microservices and CI/CD of multi-tenanted client branding. 
+> New **"Version 6"** : the standard microservices we are all familiar with today, Backend Team primary owned the data flow / database APIs, and Frontend Team owned a much larger part from Frontend, Backend-For-Frontend (Node.js hapi.js, GraphQL etc), various microservices and CI/CD of multi-tenanted client branding. 
 >
 > Headers and Footers HTML/CSS/JS cloned from legacy Version 5, still bespoke and served via a new `Header Footer` microservice which was a **microfrontend island service**.
 
@@ -68,7 +68,7 @@ Unfortunately certain pages of the Job Board platform were tightly coupled to th
 <figure>
   <a href="/assets/header-footer/version5-vs-version6-before.drawio.svg" target="_blank"  className="block p-3 bg-white">
     <img width="1474px" height="1432px" className="max-w-full" src="/assets/header-footer/version5-vs-version6-before.drawio.svg" alt="diagram - Version 5 vs Version 6 architecture around header footer rendering" />
-    <span class="sr-only">Open in a new window</span>
+    <span className="sr-only">Open in a new window</span>
   </a>
   <figcaption>Diagram of Version 5 vs Version 6 architecture on how headers and footers are fragmented and duplicated. Click to view full size in a new window</figcaption>
 </figure>
@@ -93,7 +93,7 @@ Essentially, as the architecture migration was taking mock longer than expected:
 <figure>
   <a href="/assets/header-footer/version5-vs-version6-after.drawio.svg" target="_blank"  className="block p-3 bg-white">
     <img width="1474px" height="1432px" className="max-w-full" src="/assets/header-footer/version5-vs-version6-after.drawio.svg" alt="diagram - Version 5 vs Version 6 architecture around header footer rendering" />
-    <span class="sr-only">Open in a new window</span>
+    <span className="sr-only">Open in a new window</span>
   </a>
   <figcaption>Diagram of goal Version 5 vs Version 6 architecture on how headers and footers are used for both versions of the platform, and are only schema configs. Click to view full size in a new window</figcaption>
 </figure>

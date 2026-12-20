@@ -1,0 +1,18 @@
+---
+metaTitle: Not-so-micro-services | Richard Phipps
+metaDescription: micro-services - make them bigger and fewer of them!
+metaKeywords: ['micro-services', 'monolith', 'Software Architecture']
+title: Not-so-micro-services
+isPublished: true
+---
+
+# {frontmatter.title}
+
+I think it's unfortunate the architectural name is micro-services, as it leads developers down a route of making hundreds of tiny services, you end up with:
+
+- more duplicated maintenance - upgrading node/dotnet etc, vulnerabilities
+- complexity coordination between services
+- too many services to really properly monitor vs the number of developers you have, one person can only *truly own* so many services, kind of like a [Dunbar's number](https://en.wikipedia.org/wiki/Dunbar%27s_number) for services
+- probably extra cost of running an instance of a service which doesn't do much 
+
+If you want to go really micro, perhaps lamba/cloud functions are the way to go, otherwise there is a happy middle ground between monolith and micro-service. Often the answer is middle ground.

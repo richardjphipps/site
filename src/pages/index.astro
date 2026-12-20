@@ -78,36 +78,38 @@ const links: {
       >
         Case Studies
       </h2>
-      <div class="grid md:grid-cols-2 gap-4">
+      <ul class="grid md:grid-cols-2 gap-4">
         {caseStudies.map((entry) => (
-          <a
-            class="p-3 flex flex-col gap-3 text-theme-beige-950 bg-theme-beige-50 border rounded-xl border-theme-beige-200 hover:-translate-1 hover:shadow-lg transition-[shadow,translate] will-change-[transform,shadow]"
-            href={`/case-studies/${entry.id}`}
-          >
-            <h3 class="font-bold text-lg">{entry.data.title}</h3>
-            {entry.data.thumb ? (
-              <div class="w-full aspect-retro overflow-hidden">
-                <Image
-                  class="object-cover w-full h-full"
-                  width="800"
-                  alt=""
-                  src={entry.data.thumb}
-                />
-              </div>
-            ) : (
-              ''
-            )}
-            <p>{entry.data.description}</p>
-            {entry.data.skills ? (
-              <p>
-                <SkillPillList skills={entry.data.skills} />
-              </p>
-            ) : (
-              ''
-            )}
-          </a>
+          <li class="flex">
+            <a
+              class="p-3 flex flex-col gap-3 text-theme-beige-950 bg-theme-beige-50 border rounded-xl border-theme-beige-200 hover:-translate-1 hover:shadow-lg transition-[shadow,translate] will-change-[transform,shadow]"
+              href={`/case-studies/${entry.id}`}
+            >
+              <h3 class="font-bold text-lg">{entry.data.title}</h3>
+              {entry.data.thumb ? (
+                <div class="w-full aspect-retro overflow-hidden">
+                  <Image
+                    class="object-cover w-full h-full"
+                    width="800"
+                    alt=""
+                    src={entry.data.thumb}
+                  />
+                </div>
+              ) : (
+                ''
+              )}
+              <p>{entry.data.description}</p>
+              {entry.data.skills ? (
+                <p>
+                  <SkillPillList skills={entry.data.skills} />
+                </p>
+              ) : (
+                ''
+              )}
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </SiteWrapper>
   </section>
 </MainLayout>

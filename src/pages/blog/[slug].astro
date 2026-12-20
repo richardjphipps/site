@@ -1,0 +1,40 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import MainLayout from '../../layouts/main-layout.astro';
+import SiteHead from '../../components/SiteHead.astro';
+import SiteWrapper from '../../components/SiteWrapper.astro';
+
+type Props = {
+  entry: CollectionEntry<'blog'>;
+};
+
+export async function getStaticPaths() {
+  const caseStudies = await getCollection('blog');
+  return caseStudies
+    .filter((entry) => entry.data.isPublished)
+    .map((entry) => ({
+      params: { slug: entry.id },
+      props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<MainLayout>
+  <SiteHead
+    slot="head"
+    title={entry.data.metaTitle}
+    description={entry.data.metaDescription}
+    keywords={entry.data.metaKeywords.join(',')}
+  />
+  <article>
+    <SiteWrapper>
+      <!-- dark:prose-invert -->
+      <div class="mx-auto prose max-w-4xl">
+        <Content />
+      </div>
+    </SiteWrapper>
+  </article>
+</MainLayout>

@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import MainLayout from '../layouts/main-layout.astro';
+import SiteWrapper from '../components/SiteWrapper.astro';
+
+const blog = (await getCollection('blog'))
+  .filter((entry) => entry.data.isPublished)
+  .sort((entryA, entryB) => entryA.data.priority - entryB.data.priority);
+---
+
+<MainLayout>
+  <section class="mb-5">
+    <SiteWrapper>
+      <h2
+        class="my-12 font-young-serif text-3xl md:text-5xl text-theme-seagrass-600 scroll-mt-20"
+        id="blog"
+      >
+        Blog
+      </h2>
+      <ul class="flex flex-col gap-4">
+        {blog.map((entry) => (
+          <li class="border-b border-b-theme-beige-500">
+            <a class="p-3 flex flex-col gap-3" href={`/blog/${entry.id}`}>
+              <h3 class="font-bold text-lg decoration-2 underline decoration-theme-seagrass-500">
+                {entry.data.title}
+              </h3>
+              {entry.data.thumb ? (
+                <div class="w-full aspect-retro overflow-hidden">
+                  <Image
+                    class="object-cover w-full h-full"
+                    width="800"
+                    alt=""
+                    src={entry.data.thumb}
+                  />
+                </div>
+              ) : (
+                ''
+              )}
+              <p>{entry.data.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </SiteWrapper>
+  </section>
+</MainLayout>

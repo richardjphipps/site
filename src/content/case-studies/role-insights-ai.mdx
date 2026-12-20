@@ -10,9 +10,14 @@ thumb: '../../assets/images/role-insights-ai/role-insights-vimeo-com-1089719384-
 skills: ['Architecture', 'vue.js', 'Nuxt', 'Node.js', 'GraphQL', 'Design System', 'Data Visualisation' ]
 ---
 
-
+import { Image } from 'astro:assets';
 import SkillPillList from '../../components/SkillPillList.astro';
 import VideoPoster from '../../assets/images/role-insights-ai/role-insights-vimeo-com-1089719384-b25ec5ad9f.jpg';
+import JobRecommendations from '../../assets/images/role-insights-ai/homepage-jobs.png';
+import EffortImpact from '../../assets/images/role-insights-ai/role-insights-effort-impact.webp';
+import CMSManageRoles from '../../assets/images/role-insights-ai/cms-manage-roles.webp';
+
+
 
 <hgroup>
   # {frontmatter.title} 
@@ -29,9 +34,9 @@ import VideoPoster from '../../assets/images/role-insights-ai/role-insights-vime
 </video>
 
 ## Summary
-- Integrated Role Insights into core Job Board platform using **microfrontend island architecture**.
-- Lead the company-wide aligned of Frontend code between projects, creating reusable code packages and publishing to npm.
+- Integrated Role Insights into core Job Board platform using **micro-frontend island architecture**.
 - Stepped up when an expensive platform rebuild lost stakeholder support and the Frontend Architect was unavailable.
+- Initiated and lead the company-wide aligned of Frontend code between projects, creating reusable code packages and publishing to npm.
 
 ## My role
 I worked as a Frontend developer and become Senior Frontend developer on this project, the collaborative cross-functional team comprised of Madgex's Frontend Architect, 2 UX/Design, 2 Backend developers and 2 Data Scientist. The team was headed by Madgex company Directors [Glenn Jones](https://www.linkedin.com/in/glennjones/) and Dan Meadows.
@@ -39,51 +44,65 @@ I worked as a Frontend developer and become Senior Frontend developer on this pr
 ## Background and requirements
 Madgex is a white-label Job Board SaaS platform that helps 6.2m registered jobseekers across 200+ client look for the next step in their career.
 
-We were working on a next generation job platform that focused on career guidance and recommendations rather than simple job search results, built from scratch. 
+We were working on a next generation job platform that focused on career guidance and recommendations rather than simple job search results, built from scratch. Interestingly this project started before the generative AI boom, and before this type of job recommendation interface took off on LinkedIn.
 
-The Data Scientists on the team created bespoke Machine Learning Models which translated the data from over 1.3 million CVs and millions of job adverts into valuable insight on roles within their industry, including the typical requirements, expectations, skills, qualifications etc. Interestingly this project started before the generative AI boom.
+The Data Scientists on the team created bespoke Machine Learning Models which translated the data from over 1.3 million CVs and millions of job adverts into valuable insight on roles within their industry, including the typical requirements, expectations, skills, qualifications etc. 
 
-
-- This project was to be developed standalone from the existing Madgex Job Board product.
-- Design that was distinct from the existing Job Board product.
+- This project was to be developed standalone from the existing Madgex Job Board product, distinct from the existing Job Board product.
 - The user's would build up a profile of their soft and hard skills, qualifications, previous job titles etc.
+- A "career path" exploration feature
+- A smarter job recommendations UI powered by the profile attributes derived from Machine Learning
+- A "job role explorer" and role overviews
 - The platform UI would be interactive and reactive to the user and their profile, meaning Madgex's reactive library of choice vue.js would be an ideal fit.
-
+- data is segregated between clients, due to the multi-tenanted nature of Madgex's Job Board offering which provides a data source for the Machine Learning
 
 ## Initial prototypes & build
-We use Nuxt to develop the frontend for server-side rendering & reactive UI, and a separate GraphQL API for providing data from the new Role Insights data source. Access was secured via a JWT as the user was required to be logged in.
 
-The Role Insights GraphQL was federated with the core Madgex GraphQL APIs which enabled us to pull in related data e.g. full job data based on the job ID.
+<Image className="mx-auto" src={JobRecommendations} alt="Example job recommendations and profile matching algorithm" />
+
+We use **Nuxt** to develop the frontend for server-side rendering & reactive UI, and a separate **GraphQL API** for providing data from the new Role Insights data source. Access was secured via a JWT as the user was required to be logged in.
+
+The Role Insights GraphQL was **federated** with the core Madgex GraphQL APIs which enabled us to pull in related data e.g. full job data keyed on the job ID.
 
 We use Tailwind to give ourselves a head start on a tailwind-based Design System.
 
+We built:
 
-### Career Profile powered search
-This module comprised of a profile data collection wizard, an upgrade job search interface that consumed the users profile.
+- **Career Profile** data collection and **profile matching visualisation** to jobs
+- **Job Recommendations** Rather than a normal search, this would work based on the user's profile, and had sort and filter options like "work life balance" or "prioritise job title" or "prioritise skills and qualifications". User's could update their profile on the fly by interacting with the job ads.
+- **Career Path**  we could present users with probable and possible career changes and number of steps it takes to get to and from different job roles. The idea was to augment the results with different weightings, allowing users to explore realistic alternative career paths than they were on.
+- **Role Explorer and pages** An in-depth view of "job role" details which have been generated. Individual pages showcasing a decade of gathered CV data around a specific industry role:
+    - Career paths
+    - Skills & Qualifications
+    - Salary expectations
+    - Hiring trends
+- **CMS Management dashboard** Due to the nature of Machine Learning / AI, the actual content generated might not be accurate or complete, so we tried to attribute a "quality score" to each job role and allow site owners to assess data quality scores and publish role profiles to their boards.
+
+<Image className="mx-auto" src={CMSManageRoles} alt="Collaborate with stakeholders to assess the value and effort of each feature to build priorities." />
+
+## Stakeholder priorities changed
+This expensive project had been running too long, the revenue model proved too disruptive and the finish line was not in sight.
+
+Business stakeholders needed to see a commercially viable feature release to justify the continuation of the project.
+
+Unfortunately, the Frontend Architect was unavailable so responsibility fell to me.
 
 
-## Role Insights
+## The pivot of our work to commercially viable product
+<Image className="mx-auto" src={EffortImpact} alt="Collaborate with stakeholders to assess the value and effort of each feature to build priorities." />
 
+As team we discussed the weight and impact of the features we had built so far. It was decided the Role Insights was the quickest win with the biggest impact to incorporate into Madgex's core Job Board platform, thus giving it a lease of life in high-traffic platform.
 
-## responsibilities
-- As I was going to incorporate the Role Insights pages into the core Job Board platform, i needed to work with the Core Frontend Team who build the core Job Board
-    - repackaging sharing code modules
+### New goal
+- As I was going to incorporate the Role Insights pages into the core Job Board platform, i needed to work with the Core Frontend Team who primarily developed the core Job Board
+- repackaging sharing code modules
 - Analysed the state of the standalone build, and identified the problems/pain points for integration, long term maintaince and consistency in code AND design
   - Went back to Design to update the visuals to align with Madgex Design System, which is what the core Job Board product uses
 - 
 - mentoring 
 
 
-## Management dashboard
-A Lister page for jobseekers to browse and discover 200+ professional roles by industry and career stage.
-CMS for site owners to assess data quality scores and publish role profiles to their boards.
 
-## Role profiles
-Individual pages showcasing a decade of gathered CV data around a specific industry role:
-- Career paths
-- Skills & Qualifications
-- Salary expectations
-- Hiring trends
 
 ## Design System 
 The Madgex Design System was developed with [nunjucks](https://mozilla.github.io/nunjucks/) , as Madgex's core product was primary classic server rendered only with progressive enhancement. 

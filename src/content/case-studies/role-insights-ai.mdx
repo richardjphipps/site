@@ -16,8 +16,10 @@ import VideoPoster from '../../assets/images/role-insights-ai/role-insights-vime
 import JobRecommendations from '../../assets/images/role-insights-ai/homepage-jobs.png';
 import EffortImpact from '../../assets/images/role-insights-ai/role-insights-effort-impact.webp';
 import CMSManageRoles from '../../assets/images/role-insights-ai/cms-manage-roles.webp';
-
-
+import RoleExplorerAnim from '../../assets/images/role-insights-ai/role-explorer-anim.webp';
+import RoleDetails from '../../assets/images/role-insights-ai/role-details.png';
+import ParallelIslandRender from '../../assets/images/role-insights-ai/parallel-island-render.png';
+import CareerPath from '../../assets/images/role-insights-ai/career-path.png';
 
 <hgroup>
   # {frontmatter.title} 
@@ -34,9 +36,10 @@ import CMSManageRoles from '../../assets/images/role-insights-ai/cms-manage-role
 </video>
 
 ## Summary
-- Integrated Role Insights into core Job Board platform using **micro-frontend island architecture**.
+- Integrated [Role Insights](https://jobs.accaglobal.com/cp/role-explorer) into core Job Board platform using **micro-frontend island architecture**.
 - Stepped up when an expensive platform rebuild lost stakeholder support and the Frontend Architect was unavailable.
 - Initiated and lead the company-wide aligned of Frontend code between projects, creating reusable code packages and publishing to npm.
+- Live examples: https://www.leisurejobs.com/cp/role-explorer/ , https://jobs.accaglobal.com/cp/role-explorer , https://www.ricsrecruit.com/cp/role-explorer
 
 ## My role
 I worked as a Frontend developer and become Senior Frontend developer on this project, the collaborative cross-functional team comprised of Madgex's Frontend Architect, 2 UX/Design, 2 Backend developers and 2 Data Scientist. The team was headed by Madgex company Directors [Glenn Jones](https://www.linkedin.com/in/glennjones/) and Dan Meadows.
@@ -54,7 +57,7 @@ The Data Scientists on the team created bespoke Machine Learning Models which tr
 - A smarter job recommendations UI powered by the profile attributes derived from Machine Learning
 - A "job role explorer" and role overviews
 - The platform UI would be interactive and reactive to the user and their profile, meaning Madgex's reactive library of choice vue.js would be an ideal fit.
-- data is segregated between clients, due to the multi-tenanted nature of Madgex's Job Board offering which provides a data source for the Machine Learning
+- data is isolated between clients, due to the multi-tenanted nature of Madgex's Job Board offering which provides a data source for the Machine Learning
 
 ## Initial prototypes & build
 
@@ -70,12 +73,17 @@ We built:
 
 - **Career Profile** data collection and **profile matching visualisation** to jobs
 - **Job Recommendations** Rather than a normal search, this would work based on the user's profile, and had sort and filter options like "work life balance" or "prioritise job title" or "prioritise skills and qualifications". User's could update their profile on the fly by interacting with the job ads.
-- **Career Path**  we could present users with probable and possible career changes and number of steps it takes to get to and from different job roles. The idea was to augment the results with different weightings, allowing users to explore realistic alternative career paths than they were on.
 - **Role Explorer and pages** An in-depth view of "job role" details which have been generated. Individual pages showcasing a decade of gathered CV data around a specific industry role:
     - Career paths
     - Skills & Qualifications
     - Salary expectations
     - Hiring trends
+
+<Image className="mx-auto" src={RoleDetails} alt="Role page detailing skills, salary, hiring trends etc" />
+- **Career Path**  we could present users with probable and possible career changes and number of steps it takes to get to and from different job roles. The idea was to augment the results with different weightings, allowing users to explore realistic alternative career paths than they were on.
+
+<Image className="mx-auto" src={CareerPath} alt="Displaying 3 possible career paths for Tax Manager" />
+
 - **CMS Management dashboard** Due to the nature of Machine Learning / AI, the actual content generated might not be accurate or complete, so we tried to attribute a "quality score" to each job role and allow site owners to assess data quality scores and publish role profiles to their boards.
 
 <Image className="mx-auto" src={CMSManageRoles} alt="Collaborate with stakeholders to assess the value and effort of each feature to build priorities." />
@@ -85,31 +93,85 @@ This expensive project had been running too long, the revenue model proved too d
 
 Business stakeholders needed to see a commercially viable feature release to justify the continuation of the project.
 
-The Frontend Architect was unavailable so responsibility fell to me.
+A new junior Frontend developer had joined the team, but the Frontend Architect was unavailable so responsibility fell to me.
 
 The team needed to prioritise and pivot.
 
-## The pivot of our work to commercially viable product
+## The pivot of our work to a commercially viable product
 <Image className="mx-auto" src={EffortImpact} alt="Collaborate with stakeholders to assess the value and effort of each feature to build priorities." />
 
-As team we discussed the weight and impact of the features we had built so far. It was decided the Role Insights feature was the quickest win with the biggest impact. It could fit nicely into our existing core Job Board platform without disrupting any of our primary user flows and revenue streams.
+As team we discussed the weight and impact of the features we had built so far. **It was decided the Role Insights feature was the quickest win with the biggest impact**. It could fit nicely into our existing core Job Board platform without disrupting any of our primary user flows and revenue streams.
 
 ### New goal
-As I was going to incorporate the Role Insights pages into the core Job Board platform, I needed to work with the Core Frontend Team who primarily developed the core Job Board, and make a plan of how best to proceed.
+As we were going to incorporate the Role Insights pages into the core Job Board platform, we needed to work with the Core Frontend Team who primarily developed the core Job Board, and make a plan of how best to proceed.
 
 I Analysed the state of the standalone build, and identified the problems/pain points for integration, long term maintained and consistency in code and design.
 
 ### The plan
-- Keeping the Role Insights service where it is - reusing the patterns of core platform we could serve the page content as a [micro-frontend island](https://jasonformat.com/islands-architecture/) which was already done for [Headers and Footers](/case-studies/sass-optimization-header-footer).
-- Updating the View layer to match the core Job Board platform
-- repackaging and sharing code modules from the core platform code, not only do we want a visual consistency but also logic consistency and efficient reuse
 
 
-## Design pivot
-I discussed with the designers that we should update the visuals to align with Madgex Design System, which is what the core Job Board product uses so we had visual consistency between the regular Job Board pages and Role Insights.
+<figure>
+  <a href="/assets/role-insights-ai/role-insights-microfrontend.drawio.svg" target="_blank"  className="block p-3 bg-white">
+    <img  width="552px" height="932px" className="max-w-full" src="/assets/role-insights-ai/role-insights-microfrontend.drawio.svg" alt="micro-frontend island render request - separate from core platform code, easily integrated" />
+    <span className="sr-only">Open in a new window</span>
+  </a>
+  <figcaption>micro-frontend island render request - separate from core platform code, easily integrated. Click to view full size in a new window</figcaption>
+</figure>
+
+
+- Keep the Role Insights service where it is - reusing the patterns of core platform we could serve the page content as a [micro-frontend island](https://jasonformat.com/islands-architecture/) which was already done for [Headers and Footers](/case-studies/sass-optimization-header-footer). **The Role Insights render request would come from the core Job Board shell server app, not directly from the users browser.**
+- No need for user login or use the profile, it would exist as a publicly accessible pages.
+- Align Role Insights code with the core platform - we should have consistency across the Madgex platform. 
+    
+
+## Making pragmatic choices
+<Image className="mx-auto" src={RoleExplorerAnim} alt="Collaborate with stakeholders to assess the value and effort of each feature to build priorities." />
+The Role Insights feature on its own was not very interactive, and the core Job Board platform was not built using vue.js/nuxt, but hapi.js, Nunjucks and Web Components.
+Handing off the platform hapi.js routing to vue-router was doable but added extra complexity, especially around custom routing with the multi-tenanted nature of the core platform.
+
+A lot of effort had been put into the core Job Board platform code, and re-creating this in a different way would be a wasted effort.
+
+I don't believe in refactoring without a substantial gain, often it's best to improve and refine what you have, however... I decided to replace vue.js/nuxt with the Job Board's View layer, and re-use the already-built code and logic by moving to hapi.js.
+
+I felt it was important for this service to be consistent and follow Madgex's established patterns, this was important for the business and for future frontend developers maintaining this service. This change made the service much simpler and lighter in code.
+
+
+### Design pivot
+Another benefit of aligning code and View layer is being able to re-use the Madgex Design System and properly supporting the multi-tenanted branding system at Madgex.
+
+I discussed with the designers that we should update the visuals to align with Madgex Design System, which is what the core Job Board product uses so we had visual consistency between the regular Job Board pages and Role Insights. This change strengthened both the Role Insights design, and also the Design System itself by having more of a stake it in. 
+
+### Code pivot
+Repackaging and sharing code packages from the core platform code, not only do we want a visual consistency but also logic consistency, and efficient reuse.
+Code from the core that was reusable was identified: reverse router generate path by route ID, job and recruiter business logic, multi-tenant routing, multi-tenant config loading, etc.
+
+These code modules were split into npm packages, and this ended up making the frontend code healthier with more unit testing coverage and focus on the quality of each package. Madgex now has a whole library of packages which are used to spin up Frontend services with very little extra code and has very high stability.
 
 
 ## Outcome
+Role Insights has been running for many years now adding value to the Job Board offering, it has been a very low maintenance service which was my hope, while the Frontend team work on other tasks, and requires no involvement when the feature is enabled for a new tenant due to it using the same Design System as the core product. A very automated service, the ideal SaaS module which does not have a overhead cost to it outside of hosting.
+
+The island architecture has enabled the code to remain clean and simple, while also being out of the way of other product code. It is rendered in parallel with other islands (like Header and Footer) resulting in fast page renders, as you can see in this image show a response timings header we use to record how long important tasks take on the server.
+<Image className="mx-auto" src={ParallelIslandRender} alt="Fast render timing shown, island architecture renders in parallel with the rest of the page" />
+
+### A few stats 
+
+- 50,000+ Monthly users across our client sites
+- Secured revenue from enterprise clients citing career content as a decision factor in their decision to use the Madgex Platform.
+- 17% Click through to job ads. A key revenue driver for the business
+- 72% of surveyed users discovered roles they hadn't considered before.
+- 82 Client sites launched with suitable data confidence for the product so far
+
+> "The most valuable feature for me is career paths, it is not something you see much of - it is extremely useful."
+>
+> — Jobseeker · user testing session
+
+
+> "I really like the qualification suggestions, knowing what I need to reach the job I'm aiming for is so helpful"
+>
+> — Jobseeker · user testing session
 
 ### Learnings
-Never create a "prototype" that you don't intent to throw away. I've noticed a pattern over the years, of creating a quick prototype that's "good enough", and then it become the base for the next stage of development. This can create an appearance of something being complete and may take more effort to 
+
+I think to grow in your career you need to have opportunities appear, and to take them when they appear, and do the best job you can and pragmatically progress what is possible. You can become the positive driving force when the time comes.
+

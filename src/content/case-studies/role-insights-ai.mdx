@@ -85,27 +85,29 @@ This expensive project had been running too long, the revenue model proved too d
 
 Business stakeholders needed to see a commercially viable feature release to justify the continuation of the project.
 
-Unfortunately, the Frontend Architect was unavailable so responsibility fell to me.
+The Frontend Architect was unavailable so responsibility fell to me.
 
+The team needed to prioritise and pivot.
 
 ## The pivot of our work to commercially viable product
 <Image className="mx-auto" src={EffortImpact} alt="Collaborate with stakeholders to assess the value and effort of each feature to build priorities." />
 
-As team we discussed the weight and impact of the features we had built so far. It was decided the Role Insights was the quickest win with the biggest impact to incorporate into Madgex's core Job Board platform, thus giving it a lease of life in high-traffic platform.
+As team we discussed the weight and impact of the features we had built so far. It was decided the Role Insights feature was the quickest win with the biggest impact. It could fit nicely into our existing core Job Board platform without disrupting any of our primary user flows and revenue streams.
 
 ### New goal
-- As I was going to incorporate the Role Insights pages into the core Job Board platform, i needed to work with the Core Frontend Team who primarily developed the core Job Board
-- repackaging sharing code modules
-- Analysed the state of the standalone build, and identified the problems/pain points for integration, long term maintaince and consistency in code AND design
-  - Went back to Design to update the visuals to align with Madgex Design System, which is what the core Job Board product uses
-- 
-- mentoring 
+As I was going to incorporate the Role Insights pages into the core Job Board platform, I needed to work with the Core Frontend Team who primarily developed the core Job Board, and make a plan of how best to proceed.
+
+I Analysed the state of the standalone build, and identified the problems/pain points for integration, long term maintained and consistency in code and design.
+
+### The plan
+- Keeping the Role Insights service where it is - reusing the patterns of core platform we could serve the page content as a [micro-frontend island](https://jasonformat.com/islands-architecture/) which was already done for [Headers and Footers](/case-studies/sass-optimization-header-footer).
+- Updating the View layer to match the core Job Board platform
+- repackaging and sharing code modules from the core platform code, not only do we want a visual consistency but also logic consistency and efficient reuse
 
 
+## Design pivot
+I discussed with the designers that we should update the visuals to align with Madgex Design System, which is what the core Job Board product uses so we had visual consistency between the regular Job Board pages and Role Insights.
 
-
-## Design System 
-The Madgex Design System was developed with [nunjucks](https://mozilla.github.io/nunjucks/) , as Madgex's core product was primary classic server rendered only with progressive enhancement. 
 
 ## Outcome
 

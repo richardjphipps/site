@@ -6,6 +6,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   devToolbar: { enabled: false },
+  outDir: '_site',
   site: 'https://richardjphipps.co.uk',
   integrations: [preact(), mdx(), sitemap()],
   vite: {

@@ -38,7 +38,7 @@ import CareerPath from '../../assets/images/role-insights-ai/career-path.png';
 ## Summary
 - Integrated [Role Insights](https://jobs.accaglobal.com/cp/role-explorer) into core Job Board platform using **micro-frontend island architecture**.
 - Stepped up when an expensive platform rebuild lost stakeholder support and the Frontend Architect was unavailable.
-- Initiated and lead the company-wide aligned of Frontend code between projects, creating reusable code packages and publishing to npm.
+- Initiated and lead the company-wide alignment of Frontend code between projects, creating reusable code packages and publishing to npm.
 - Live examples: https://www.leisurejobs.com/cp/role-explorer/ , https://jobs.accaglobal.com/cp/role-explorer , https://www.ricsrecruit.com/cp/role-explorer
 
 ## My role
@@ -47,7 +47,9 @@ I worked as a Frontend developer and become Senior Frontend developer on this pr
 ## Background and requirements
 Madgex is a white-label Job Board SaaS platform that helps 6.2m registered jobseekers across 200+ client look for the next step in their career.
 
-We were working on a next generation job platform that focused on career guidance and recommendations rather than simple job search results, built from scratch. Interestingly this project started before the generative AI boom, and before this type of job recommendation interface took off on LinkedIn.
+We were working on a next generation job platform that focused on career guidance and recommendations rather than simple job search results, built from scratch. 
+
+Interestingly this project started before the generative AI boom, and before this type of job recommendation interface took off on LinkedIn.
 
 The Data Scientists on the team created bespoke Machine Learning Models which translated the data from over 1.3 million CVs and millions of job adverts into valuable insight on roles within their industry, including the typical requirements, expectations, skills, qualifications etc. 
 
@@ -59,7 +61,7 @@ The Data Scientists on the team created bespoke Machine Learning Models which tr
 - The platform UI would be interactive and reactive to the user and their profile, meaning Madgex's reactive library of choice vue.js would be an ideal fit.
 - data is isolated between clients, due to the multi-tenanted nature of Madgex's Job Board offering which provides a data source for the Machine Learning
 
-## Initial prototypes & build
+## Initial prototypes build
 
 <Image className="mx-auto" src={JobRecommendations} alt="Example job recommendations and profile matching algorithm" />
 
@@ -69,7 +71,7 @@ The Role Insights GraphQL was **federated** with the core Madgex GraphQL APIs wh
 
 We use Tailwind to give ourselves a head start on a tailwind-based Design System.
 
-We built:
+Just like [nthuse](/case-studies/nthuse), we again built a great collection of new features:
 
 - **Career Profile** data collection and **profile matching visualisation** to jobs
 - **Job Recommendations** Rather than a normal search, this would work based on the user's profile, and had sort and filter options like "work life balance" or "prioritise job title" or "prioritise skills and qualifications". User's could update their profile on the fly by interacting with the job ads.
@@ -89,9 +91,9 @@ We built:
 <Image className="mx-auto" src={CMSManageRoles} alt="Collaborate with stakeholders to assess the value and effort of each feature to build priorities." />
 
 ## Stakeholder priorities changed
-This expensive project had been running too long, the revenue model proved too disruptive and the finish line was not in sight.
+During development the business had been changing and various leadership roles had change, too.
 
-Business stakeholders needed to see a commercially viable feature release to justify the continuation of the project.
+This project had been running too long business stakeholders needed to see a commercially viable feature release to justify the continuation of the project.
 
 A new junior Frontend developer had joined the team, but the Frontend Architect was unavailable so responsibility fell to me.
 
@@ -103,12 +105,11 @@ The team needed to prioritise and pivot.
 As team we discussed the weight and impact of the features we had built so far. **It was decided the Role Insights feature was the quickest win with the biggest impact**. It could fit nicely into our existing core Job Board platform without disrupting any of our primary user flows and revenue streams.
 
 ### New goal
-As we were going to incorporate the Role Insights pages into the core Job Board platform, we needed to work with the Core Frontend Team who primarily developed the core Job Board, and make a plan of how best to proceed.
+We were going to incorporate the Role Insights pages into the core Job Board platform, we needed to work with the Core Frontend Team who primarily developed the core Job Board, and make a plan of how best to proceed.
 
 I Analysed the state of the standalone build, and identified the problems/pain points for integration, long term maintained and consistency in code and design.
 
 ### The plan
-
 
 <figure>
   <a href="/assets/role-insights-ai/role-insights-microfrontend.drawio.svg" target="_blank"  className="block p-3 bg-white">
@@ -118,8 +119,7 @@ I Analysed the state of the standalone build, and identified the problems/pain p
   <figcaption>micro-frontend island render request - separate from core platform code, easily integrated. Click to view full size in a new window</figcaption>
 </figure>
 
-
-- Keep the Role Insights service where it is - reusing the patterns of core platform we could serve the page content as a [micro-frontend island](https://jasonformat.com/islands-architecture/) which was already done for [Headers and Footers](/case-studies/sass-optimization-header-footer). **The Role Insights render request would come from the core Job Board shell server app, not directly from the users browser.**
+- Keep the Role Insights service where it is - **reusing the exiting patterns of core platform** we could serve the page content as a [micro-frontend island](https://jasonformat.com/islands-architecture/) which was already done for [Headers and Footers](/case-studies/sass-optimization-header-footer). **The Role Insights render request would come from the core Job Board shell server app, not directly from the users browser.**
 - No need for user login or use the profile, it would exist as a publicly accessible pages.
 - Align Role Insights code with the core platform - we should have consistency across the Madgex platform. 
     
@@ -149,7 +149,7 @@ These code modules were split into npm packages, and this ended up making the fr
 
 
 ## Outcome
-Role Insights has been running for many years now adding value to the Job Board offering, it has been a very low maintenance service which was my hope, while the Frontend team work on other tasks, and requires no involvement when the feature is enabled for a new tenant due to it using the same Design System as the core product. A very automated service, the ideal SaaS module which does not have a overhead cost to it outside of hosting.
+Role Insights has been running for many years now adding value to the Job Board offering, it has been a very low maintenance service which was my hope, while the Frontend team work on other tasks, and requires no involvement when the feature is enabled for a new tenant due to it using the same Design System as the core product. A very automated service, the ideal SaaS module which has very little overhead cost to it outside of hosting.
 
 The island architecture has enabled the code to remain clean and simple, while also being out of the way of other product code. It is rendered in parallel with other islands (like Header and Footer) resulting in fast page renders, as you can see in this image show a response timings header we use to record how long important tasks take on the server.
 <Image className="mx-auto" src={ParallelIslandRender} alt="Fast render timing shown, island architecture renders in parallel with the rest of the page" />

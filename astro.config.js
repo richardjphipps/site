@@ -6,6 +6,12 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   devToolbar: { enabled: false },
+  redirects: {
+    '/case-studies': {
+      status: 301,
+      destination: '/#case-studies',
+    },
+  },
   outDir: '_site',
   site: 'https://richardjphipps.co.uk',
   integrations: [preact(), mdx(), sitemap()],

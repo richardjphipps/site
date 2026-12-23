@@ -25,6 +25,7 @@ import ThemeLayout1 from '../../assets/images/header-footer/theme-layout-1.png';
 import ThemeLayout2 from '../../assets/images/header-footer/theme-layout-2.png';
 import ThemeLayout3 from '../../assets/images/header-footer/theme-layout-3.png';
 import StorybookJSONPlugin from '../../assets/images/header-footer/json-editor.png';
+import ThemeOptionsOverview from '../../assets/images/header-footer/theme-options-overview.png';
 
 <hgroup>
   # {frontmatter.title} 
@@ -187,6 +188,15 @@ Thanks to Storybook and playwright we could also generate automated accessibilit
 
 ## Documentation
 There are at least 4 different documentation targets: Clients (& Sales), Customer Support(Internal), Frontend developers and Designers.
+
+<figure>
+  <a href={ThemeOptionsOverview.src} target="_blank"  className="block p-3 bg-white">
+  <Image className="max-w-full" src={ThemeOptionsOverview} alt="Screenshot of Theme options overview" />
+    <span className="sr-only">Open in a new window</span>
+  </a>
+  <figcaption>Screenshot of Theme options overview. Click to view full size in a new window</figcaption>
+</figure>
+
 
 All documentation's source of truth lives in this Storybook instance, right next to the Themes. It's important to keep things aligned and in sync and its the Frontend Teams responsibility to do so.
 
